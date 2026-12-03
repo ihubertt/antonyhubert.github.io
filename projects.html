@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · Hubert Antony</title>
-<meta name="description" content="Eight engineering projects: FeSi6.5 in-process laser remelting, PBF-LB/M gas circulation, Taguchi porosity minimisation in DMLS Co-Cr, AlSi10Mg thermal expansion, a printed camera mount, a delta 3D printer for biodegradable bagasse composite, a competition bicycle and a concept vehicle exterior.">
+<title>Projects | Hubert Antony, Mechanical Engineer (M.Sc.)</title>
+<meta name="description" content="Parts I designed, built and tested: a shielding-gas system, FeSi6.5 laser remelting, printed AlSi10Mg and cobalt-chrome, a camera mount and a 3D printer. Mechanical engineer (M.Sc.), available immediately.">
 <link rel="canonical" href="https://ihubertt.github.io/antonyhubert.github.io/projects.html">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta property="og:url" content="https://ihubertt.github.io/antonyhubert.github.io/projects.html">
-<meta property="og:title" content="Projects · Hubert Antony">
-<meta property="og:description" content="Eight engineering projects from problem statement to measured result, from PBF-LB/M process development to the design and build work that came before it.">
+<meta property="og:title" content="Projects | Hubert Antony, Mechanical Engineer (M.Sc.)">
+<meta property="og:description" content="Parts I designed, built and tested: a shielding-gas system, FeSi6.5 laser remelting, printed AlSi10Mg and cobalt-chrome, a camera mount and a 3D printer. Mechanical engineer (M.Sc.), available immediately.">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://ihubertt.github.io/antonyhubert.github.io/assets/img/og-portrait.jpg">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200;300;400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js";</script>
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,9 +37,9 @@
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="projects.html" aria-current="page">Projects</a>
-      <a href="research.html">Publication</a>
-      <a href="expertise.html">Expertise</a>
+      <a href="expertise.html">Skills</a>
       <a href="cv.html">CV</a>
+      <a href="#contact">Contact</a>
     </nav>
       <span class="lang">
         <a href="de/projekte.html" hreflang="de" title="Diese Seite auf Deutsch">DE</a><span class="lang-sep">/</span><a href="projects.html" hreflang="en" aria-current="true">EN</a>
@@ -52,41 +52,181 @@
 
     <section class="section" style="border:0;padding-bottom:1rem">
       <h1>Projects</h1>
-      <p class="lede">Every number below comes from the thesis reports, and the instrument that produced it is named. <strong>Laser Powder Bed Fusion of Metals (PBF-LB/M)</strong>, also called L-PBF or SLM, builds a part by melting fine metal powder layer by layer with a laser.</p>
+      <p class="lede">Eight projects, each with a short summary. Open the technical details if you want to know more.</p>
     </section>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="materials" aria-pressed="false">Materials and testing</button>
+      <button type="button" data-filter="design" aria-pressed="false">Design and build</button>
+      <button type="button" data-filter="process" aria-pressed="false">Process</button>
+      <span class="vh" role="status" data-one="project shown" data-many="projects shown"></span>
+    </div>
 
     <nav class="subnav" aria-label="Projects">
       <ul>
-        <li><a href="#fesi"><span class="no">01</span> FeSi6.5 remelting</a></li>
-        <li><a href="#gasflow"><span class="no">02</span> Gas circulation</a></li>
-        <li><a href="#cocr"><span class="no">03</span> Co-Cr porosity</a></li>
-        <li><a href="#cammount"><span class="no">04</span> Camera mount</a></li>
-        <li><a href="#thermal"><span class="no">05</span> AlSi10Mg thermal</a></li>
-        <li><a href="#delta"><span class="no">06</span> Delta 3D printer</a></li>
-        <li><a href="#bicycle"><span class="no">07</span> Utility bicycle</a></li>
+        <li><a href="#gasflow"><span class="no">01</span> Gas system</a></li>
+        <li><a href="#fesi"><span class="no">02</span> FeSi6.5</a></li>
+        <li><a href="#thermal"><span class="no">03</span> AlSi10Mg</a></li>
+        <li><a href="#cocr"><span class="no">04</span> Cobalt-chrome</a></li>
+        <li><a href="#cammount"><span class="no">05</span> Camera mount</a></li>
+        <li><a href="#delta"><span class="no">06</span> Delta printer</a></li>
+        <li><a href="#bicycle"><span class="no">07</span> Bicycle</a></li>
         <li><a href="#concept"><span class="no">08</span> Concept vehicle</a></li>
       </ul>
     </nav>
 
-    <!-- ============================ PROJECT 01 ============================ -->
-    <article class="project reveal" id="fesi">
+    <article class="project reveal" id="gasflow" data-cat="design process">
       <div class="project-head">
         <span class="num">Project 01</span>
-        <h2>In-Process Laser Remelting for Precise Layer Topography in FeSi6.5 Soft Magnetic Components</h2>
-        <p class="facts">Master's Thesis · PBF-LB/M process development</p>
+        <h2>Shielding-gas system for a metal 3D printer</h2>
+        <p class="facts">Aalen University, LaserApplication Center · 05/2023 to 03/2024</p>
       </div>
 
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>The old plastic gas inlet could not clear the heavy metal spatter from the build area.</dd></div>
+          <div><dt>My part</dt><dd>Specification, concept, CAD design, CFD comparison of variants, assembly and acceptance tests.</dd></div>
+          <div><dt>Tools</dt><dd>CATIA V5, PTC Creo, ANSYS Fluent, metal 3D printing.</dd></div>
+          <div><dt>Result</dt><dd>4 m/s argon flow and below 200 ppm residual oxygen over full builds; in regular use after two months.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="SUM-GASFLOW">
+          <img loading="lazy" decoding="async" src="assets/img/sum-gas.webp" alt="Metal 3D-printed gas inlet after finishing" width="540" height="540">
+          <figcaption>The finished gas inlet, 3D-printed in metal.</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Inlet Gas Circulation System for a PBF-LB/M Research Machine</p>
+      
+
       <div class="glance">
-        <p class="role">Master&rsquo;s thesis <span class="dot">·</span> sole investigator <span class="dot">·</span> Hochschule Aalen, LaserApplication Center <span class="dot">·</span> submitted 09/2025</p>
+        <p class="role">Machine development <span class="dot">·</span> design, CFD, manufacture, integration, commissioning <span class="dot">·</span> 05/2023 &ndash; 03/2024</p>
+        <p class="outcome">A metal, additively manufactured inlet nozzle system that sweeps spatter clear of the build plate, designed to sit alongside a heated platform that was to be fitted later. Designed, simulated, built and commissioned on the ALC2.</p>
+        <ul><li><span class="n">4 m/s</span><span class="l">argon flow sustained<br>across full builds</span></li><li><span class="n">&lt;200 ppm</span><span class="l">residual oxygen held<br>in the chamber</span></li><li><span class="n">CAD &rarr; built</span><span class="l">designed, simulated,<br>made and commissioned</span></li></ul>
+      </div>
+
+      <p class="facts">
+          <strong>Institution:</strong> Hochschule Aalen (Aalen University of Applied Sciences), LaserApplication Center (LAZ) · <strong>Machine:</strong> ALC2<br>
+          <strong>Begun</strong> as a working student, completed as a research assistant
+        </p>
+
+      <div class="split stackfig">
+        <div>
+          <h3>Problem statement</h3>
+          <p>In PBF-LB/M the laser vaporises metal, ejecting spatter and condensate into the build chamber. Whatever is not swept away lands back on the powder bed and is fused into the next layer as a defect, while airborne particulate attenuates and scatters the incoming beam.</p>
+          <p>On the ALC2, the self-built machine carrying the FeSi6.5 work, inconsistent inlet flow meant part quality depended partly on <em>where on the plate the sample sat</em>. That is fatal to a study which has to attribute every difference to the parameter under test.</p>
+          <p>There was a second condition on the design. The laboratory intended to add <strong>build platform heating</strong> to the ALC2 for later experiments, to reduce the thermal gradients that make a crack-sensitive alloy like FeSi6.5 difficult. Whatever I put into that chamber had to survive sitting next to it.</p>
+          <p><strong>The task:</strong> design a gas system that sweeps molten spatter clear of the plate instead of letting it settle back, and build it so that a heated platform fitted afterwards would not force a redesign.</p>
+        </div>
+        <div>
+          <figure data-slot="VID-D" class="wide">
+            <video controls preload="none" poster="assets/img/vid-d-poster.jpg?v=20">
+              <source src="assets/video/vid-d-smoketest.mp4?v=20" type="video/mp4">
+            </video>
+            <figcaption>Live smoke-flow validation of the 3D-printed inlet nozzles on the test rig, confirming the directed gas curtain predicted in CFD.</figcaption>
+          </figure>
+          <figure data-slot="FIG-07">
+            <img loading="lazy" decoding="async" src="assets/img/fig-07.webp" alt="Simulated gas flow through the inlet nozzle, 0 to 4.65 m/s" width="1080" height="640">
+            <figcaption>Velocity streamlines through the inlet nozzle and diffuser assembly (ANSYS Fluent, 0–4.65 m/s). Design variants were selected on simulation evidence before fabrication.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <h3>How it was done: CFD, design iterations and commissioning</h3>
+      <div class="inner">
+      <ul>
+        <li><strong>Requirements.</strong> Target velocity over the process zone, a flow direction that carries spatter clear of the plate rather than across it, and a geometry that fits a machine which already exists.</li>
+        <li><strong>Design.</strong> Developed inlet nozzle and diffuser geometry in <strong>CATIA V5 and PTC Creo</strong>, iterating nozzle arrangement, outlet cross-section and flow-straightening features to convert a concentrated inlet stream into an even, directed curtain across the full build area.</li>
+        <li><strong>CFD analysis.</strong> Modelled the chamber flow in <strong>ANSYS Fluent</strong>, then read velocity contours and streamlines at the powder-bed plane to find and remove the recirculation zones and stagnation points where spatter settles instead of being carried out.</li>
+        <li><strong>Iteration against simulation.</strong> Successive geometry variants through CFD, selected on evidence.</li>
+        <li><strong>Physical validation.</strong> Built printed prototypes of the selected geometry and ran smoke-flow tests on a rig before committing to the machine.</li>
+        <li><strong>Material choice driven by the thermal case.</strong> Because platform heating was coming, I took the nozzles in <strong>metal rather than polymer</strong> and made them additively, so the geometry CFD had selected could be built as drawn and still tolerate a hot chamber. The constraint set the process, not the other way round.</li>
+        <li><strong>Manufacture.</strong> Produced the component on a <strong>TRUMPF TruPrint 1000</strong>, monitoring the build live (recoater pass, laser exposure and melt-pool behaviour) against the parameter set on the machine control screen.</li>
+        <li><strong>Integration and commissioning.</strong> Post-processed and integrated the assembly into the ALC2, and verified operation on live builds. Accepted with flow, smoke and leak tests. In regular use after two months, with argon at 4 m/s and below 200 ppm residual oxygen over full builds.</li>
+      </ul>
+
+      <figure data-slot="VID-F" class="wide">
+        <video controls preload="none" poster="assets/img/vid-f-poster.jpg?v=20">
+          <source src="assets/video/vid-f-printing.mp4?v=20" type="video/mp4">
+        </video>
+        <figcaption>The component being built on a TRUMPF TruPrint 1000. Recoater pass, laser exposure and melt pool through the laser-safety window, with the live build parameters on the control screen.</figcaption>
+      </figure>
+      </div>
+
+      <div class="split rev stackfig">
+        <div>
+          <figure data-slot="FIG-08">
+            <img loading="lazy" decoding="async" src="assets/img/fig-08.webp" alt="Gas inlet with supports, finished, and fitted to the machine" width="1700" height="619">
+            <figcaption>As-built with supports, finished component, and the assembly integrated on the machine.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Key contribution &amp; results</h3>
+
+          <div class="table-wrap">
+            <table class="t-key stack">
+              <tbody>
+                <tr><td data-label="Metric">Spatter management</td><td data-label="Result">Active evacuation of molten spatter away from the build platform, instead of redeposition onto the powder bed</td></tr>
+                <tr><td data-label="Metric">Flow field</td><td data-label="Result">Recirculation and stagnation zones at the powder-bed plane identified in CFD and designed out</td></tr>
+                <tr><td data-label="Metric">Process atmosphere</td><td data-label="Result">Stable argon flow at <strong>4 m/s</strong> with <strong>&lt; 200 ppm</strong> residual oxygen sustained across full builds</td></tr>
+                <tr><td data-label="Metric">Design for a later upgrade</td><td data-label="Result">Metal, additively manufactured nozzles specified so the assembly would tolerate the build platform heating the laboratory planned to fit afterwards</td></tr>
+                <tr><td data-label="Metric">Manufacture</td><td data-label="Result">Component produced by PBF-LB/M and post-processed in-house, with the build monitored live against its parameter set</td></tr>
+                <tr><td data-label="Metric">Delivery</td><td data-label="Result">Designed, simulated, manufactured and integrated: complete component lifecycle on operating research hardware</td></tr>
+                <tr><td data-label="Metric">Use</td><td data-label="Result">In regular use after two months</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="project reveal" id="fesi" data-cat="materials process">
+      <div class="project-head">
+        <span class="num">Project 02</span>
+        <h2>Smoother printed metal by laser remelting (FeSi6.5)</h2>
+        <p class="facts">Master&rsquo;s thesis · Aalen University · submitted September 2025</p>
+      </div>
+
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>FeSi6.5 is a good material for electric motors, but it is too brittle to roll into sheet, and printed layers are rough.</dd></div>
+          <div><dt>My part</dt><dd>I planned the tests, prepared all samples myself and evaluated porosity, microstructure and roughness.</dd></div>
+          <div><dt>Tools</dt><dd>ALC2 metal 3D printer, Zeiss Axio Imager, KEYENCE VR-3100, MarSurf M400.</dd></div>
+          <div><dt>Result</dt><dd>One extra laser pass makes the surface 38&nbsp;% smoother (Sa 4.55 to 2.81 µm).</dd></div>
+          </dl>
+          <p class="small muted">Thesis submitted September 2025. Related <a href="research.html">paper</a>, co-author: <em>Procedia CIRP</em> 124 (2024)</p>
+        </div>
+        <figure data-slot="FIG-03">
+          <img loading="lazy" decoding="async" src="assets/img/fig-03.webp" alt="Four etched FeSi6.5 cross-sections, with remelting (left) and without (right)" width="1130" height="985">
+          <figcaption>Etched cross-sections: with remelting (left), without (right).</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> In-Process Laser Remelting for Precise Layer Topography in FeSi6.5 Soft Magnetic Components</p>
+      
+
+      <div class="glance">
+        <p class="role">Master&rsquo;s thesis <span class="dot">·</span> Hochschule Aalen, LaserApplication Center <span class="dot">·</span> submitted 09/2025</p>
         <p class="outcome">A heat-conduction laser remelting strategy that smooths the FeSi6.5 layer surface for thin insulating layers, in an alloy too brittle to roll or stamp.</p>
-        <ul><li><span class="n">38.3%</span><span class="l">smoother top layer, one pass<br>Sa 4.55 &rarr; 2.81 µm</span></li><li><span class="n">1.77 µm</span><span class="l">Sa with every-layer<br>cyclic remelting</span></li><li><span class="n">2024</span><span class="l">peer-reviewed,<br><em>Procedia CIRP</em></span></li></ul>
+        <ul><li><span class="n">38.3%</span><span class="l">smoother top layer, one pass<br>Sa 4.55 &rarr; 2.81 µm</span></li><li><span class="n">1.77 µm</span><span class="l">Sa with every-layer<br>cyclic remelting</span></li><li><span class="n">2024</span><span class="l">related paper, co-author,<br><em>Procedia CIRP</em></span></li></ul>
       </div>
 
       <p class="facts">
           <strong>Institution:</strong> Hochschule Aalen (Aalen University of Applied Sciences), LaserApplication Center (LAZ) · Research programme <strong>SmartPro / Smart-ADD</strong><br>
           <strong>Machine:</strong> ALC2 × ICM universal laser research system<br>
           <strong>Supervisors:</strong> Prof. Dr. Harald Riegel (first) · Prof. Dr. Dagmar Goll (second)<br>
-          <strong>Submitted</strong> September 2025 · <strong>Defended</strong> October 2025 · <strong>Published</strong> in <em>Procedia CIRP</em> 124 (2024)
+          Thesis submitted September 2025. Related paper, co-author: <em>Procedia CIRP</em> 124 (2024)
         </p>
 
       <div class="split stackfig">
@@ -97,21 +237,16 @@
           <p><strong>The task:</strong> establish a PBF-LB/M route for FeSi6.5 that produces deliberately smooth, controlled layer topography, flat enough to carry an ultra-thin insulating layer, while holding full density, without cracking, and without losing dimensional accuracy in an alloy that punishes every one of those mistakes.</p>
         </div>
         <div>
-          <figure data-slot="FIG-03">
-            <img loading="lazy" decoding="async" src="assets/img/fig-03.webp" alt="Four etched cross-section micrographs: every-layer cyclic remelting on the left, normal build-up on the right, with 100 and 40 micrometre scale bars" width="1130" height="985">
-            <figcaption>Etched cross-sections: every-layer cyclic remelting (left) against normal build-up (right). Remelting every layer slightly modifies the grain structure, with sporadic epitaxial grain growth across several tracks and layers.</figcaption>
-          </figure>
           <figure data-slot="VID-B" class="wide">
-            <video controls preload="none" width="1280" height="720" poster="assets/img/vid-b-remelt-en.jpg?v=19">
-              <source src="assets/video/vid-b-remelt-en.mp4?v=19" type="video/mp4">
+            <video controls preload="none" width="1280" height="720" poster="assets/img/vid-b-remelt-en.jpg?v=20">
+              <source src="assets/video/vid-b-remelt-en.mp4?v=20" type="video/mp4">
             </video>
             <figcaption>The remelting principle, start to finish. Red is the laser: the beam leaving the scanner head, and the second-exposure tracks it leaves behind. Blue is the first-exposure filling pass that builds the layer. The hatch turns 90&deg; clockwise on every new layer, and the remelting pass turns again over the top one. Defocusing from 80 to 300 &micro;m drops the beam intensity thirteenfold and moves the melt from deep penetration to heat conduction, which is what closes the surface: Sa 4.55 to 2.81 &micro;m.</figcaption>
           </figure>
         </div>
       </div>
 
-      <details class="more">
-      <summary>How it was done: three experimental phases and in-house verification</summary>
+      <h3>How it was done: three experimental phases and in-house verification</h3>
       <div class="inner">
 
       <h4>Phase 1: Establish the baseline build window</h4>
@@ -129,19 +264,19 @@
       <p>Remelting extended to the whole build at intervals of every 1st, 2nd, 3rd and 5th layer, at <strong>325 W / 300 µm spot / 60 µm hatch / 600 and 800 mm/s</strong>, against a non-remelted reference.</p>
 
       <figure data-slot="VID-C" class="strip banner-strip">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/img/vid-c-poster.jpg?v=19"
+        <video data-autoplay controls muted loop playsinline preload="none" poster="assets/img/vid-c-poster.jpg?v=20"
                aria-label="Diagram of the four cyclic remelting strategies: every layer, every second, every third and every fifth layer">
-          <source src="assets/video/vid-c-cyclic.mp4?v=19" type="video/mp4">
+          <source src="assets/video/vid-c-cyclic.mp4?v=20" type="video/mp4">
         </video>
         <figcaption>The four cyclic strategies tested: remelting every 1st, 2nd, 3rd and 5th layer, against a non-remelted reference.</figcaption>
       </figure>
 
       <figure data-slot="FIG-15" class="wide">
-        <img loading="lazy" decoding="async" src="assets/img/fig-15.webp" alt="Three photographs: the FeSi6.5 sample matrix labelled Exp. 6, the sectioned samples embedded in a resin mount, and three labelled mounts prepared for microscopy" width="1800" height="653">
+        <img loading="lazy" decoding="async" src="assets/img/fig-15.webp" alt="FeSi6.5 sample, sectioned samples in resin and three labelled mounts" width="1800" height="653">
         <figcaption>The specimens behind every number on this page. Each build was sectioned parallel to the build direction, mounted in resin, ground and polished, then labelled by sample pair before microscopy.</figcaption>
       </figure>
 
-      <h4>Verification: performed in-house, end to end</h4>
+      <h4>Verification in the university laboratory</h4>
       <ul>
         <li><strong>Areal topography:</strong> KEYENCE VR-3100 one-shot 3D optical profilometer (Sa, elevation maps, line scans).</li>
         <li><strong>Tactile roughness:</strong> MarSurf M400 (Ra, Rq, Rz, Rt), measured <strong>both parallel and perpendicular to the scan vector</strong>. A directional process produces directional roughness, and a single-direction measurement would have flattered the result.</li>
@@ -149,7 +284,6 @@
         <li><strong>Process hardware:</strong> TRUMPF TruFiber 400 single-mode fibre laser (1075 nm, 400 W) · SCANLAB intelliSCANse 30 scanner · varioSCANde II 40i PR z-shifter with negative defocusing · Autodesk AMCF control · Netfabb 2024 build preparation · hema ICAM weld camera, mounted at an angle outside the process chamber.</li>
       </ul>
       </div>
-    </details>
 
       <h3>Key contribution &amp; results</h3>
 
@@ -173,7 +307,7 @@
       <div class="split rev stackfig">
         <div>
           <figure data-slot="FIG-04">
-            <img loading="lazy" decoding="async" src="assets/img/fig-04.webp" alt="Dark-field cross-section of a remelted sample, magnified melt pools with measured remelting depths, and a magnified view of the final exposed layer" width="1571" height="704">
+            <img loading="lazy" decoding="async" src="assets/img/fig-04.webp" alt="Dark-field cross-section with measured remelting depths" width="1571" height="704">
             <figcaption>Dark-field cross-sections at 800 and 600 mm/s, with measured remelting depths (48-96 µm here) and the resulting top layer. In the stable heat-conduction regime the published remelting depth is 52-82 µm, about one to two layer heights.</figcaption>
           </figure>
         </div>
@@ -182,7 +316,7 @@
           <div class="table-wrap">
             <table class="t-key stack">
               <tbody>
-                <tr><td data-label="Metric">Porosity at the optimised build point (300 W, 800 mm/s, before remelting)</td><td data-label="Result"><strong>0.152%</strong></td></tr>
+                <tr><td data-label="Metric">Porosity at the build parameters (300 W, 800 mm/s, before remelting), measured in my Master&rsquo;s thesis</td><td data-label="Result"><strong>0.152%</strong></td></tr>
                 <tr><td data-label="Metric">Onset of instability</td><td data-label="Result">From 375 W the remelt switches back to deep penetration and reaches the build-up melt depth</td></tr>
                 <tr><td data-label="Metric">Cracking</td><td data-label="Result">Sporadic cracks in the FeSi6.5 layer surface; remelting neither adds to them nor prevents them</td></tr>
                 <tr><td data-label="Metric">Practical setting</td><td data-label="Result">Remelting every 5th layer: almost the same surface as every layer, with less loss of part accuracy</td></tr>
@@ -199,227 +333,53 @@
       </div>
 
       <div class="pub">
-        <span class="label">Publication</span>
+        <span class="label">Related paper, co-author</span>
         Hofele M., <strong>Antony H.</strong>, Kolb D., Riegel H. (2024). <em>Production of soft magnetic FeSi6.5 parts with precise layer topography using integrated laser remelting at PBF-LB/M to induce multi-material lamination.</em> <strong>Procedia CIRP 124</strong>, pp. 6–11.
         <br>DOI: <a href="https://doi.org/10.1016/j.procir.2024.08.060">10.1016/j.procir.2024.08.060</a>
       </div>
 
-      <p><a class="btn ghost" href="research.html">Read the full research deep-dive →</a></p>
+      <p><a class="btn ghost" href="research.html">About the related paper</a></p>
+        </div>
+      </details>
     </article>
 
-    <!-- ============================ PROJECT 02 ============================ -->
-    <article class="project reveal" id="gasflow">
-      <div class="project-head">
-        <span class="num">Project 02</span>
-        <h2>Inlet Gas Circulation System for a PBF-LB/M Research Machine</h2>
-        <p class="facts">Machine development · Computational Fluid Dynamics (CFD) · System integration</p>
-      </div>
-
-      <div class="glance">
-        <p class="role">Machine development <span class="dot">·</span> design, CFD, manufacture, integration, commissioning <span class="dot">·</span> 05/2023 &ndash; 03/2024</p>
-        <p class="outcome">A metal, additively manufactured inlet nozzle system that sweeps spatter clear of the build plate, designed to sit alongside a heated platform that was to be fitted later. Designed, simulated, built and commissioned on the ALC2.</p>
-        <ul><li><span class="n">4 m/s</span><span class="l">argon flow sustained<br>across full builds</span></li><li><span class="n">&lt;200 ppm</span><span class="l">residual oxygen held<br>in the chamber</span></li><li><span class="n">CAD &rarr; built</span><span class="l">designed, simulated,<br>made and commissioned</span></li></ul>
-      </div>
-
-      <p class="facts">
-          <strong>Institution:</strong> Hochschule Aalen (Aalen University of Applied Sciences), LaserApplication Center (LAZ) · <strong>Machine:</strong> ALC2<br>
-          <strong>Begun</strong> as a working student, completed as a research assistant
-        </p>
-
-      <div class="split stackfig">
-        <div>
-          <h3>Problem statement</h3>
-          <p>In PBF-LB/M the laser vaporises metal, ejecting spatter and condensate into the build chamber. Whatever is not swept away lands back on the powder bed and is fused into the next layer as a defect, while airborne particulate attenuates and scatters the incoming beam.</p>
-          <p>On the ALC2, the self-built machine carrying the FeSi6.5 work, inconsistent inlet flow meant part quality depended partly on <em>where on the plate the sample sat</em>. That is fatal to a study which has to attribute every difference to the parameter under test.</p>
-          <p>There was a second condition on the design. The laboratory intended to add <strong>build platform heating</strong> to the ALC2 for later experiments, to reduce the thermal gradients that make a crack-sensitive alloy like FeSi6.5 difficult. Whatever I put into that chamber had to survive sitting next to it.</p>
-          <p><strong>The task:</strong> design a gas system that sweeps molten spatter clear of the plate instead of letting it settle back, and build it so that a heated platform fitted afterwards would not force a redesign.</p>
-        </div>
-        <div>
-          <figure data-slot="VID-D" class="wide">
-            <video controls preload="none" poster="assets/img/vid-d-poster.jpg?v=19">
-              <source src="assets/video/vid-d-smoketest.mp4?v=19" type="video/mp4">
-            </video>
-            <figcaption>Live smoke-flow validation of the 3D-printed inlet nozzles on the test rig, confirming the directed gas curtain predicted in CFD.</figcaption>
-          </figure>
-          <figure data-slot="FIG-07">
-            <img loading="lazy" decoding="async" src="assets/img/fig-07.webp" alt="ANSYS velocity streamline plot through the inlet nozzle and diffuser assembly, scale 0 to 4.65 metres per second" width="1080" height="640">
-            <figcaption>Velocity streamlines through the inlet nozzle and diffuser assembly (ANSYS Fluent, 0–4.65 m/s). Design variants were selected on simulation evidence before fabrication.</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <details class="more">
-      <summary>How it was done: CFD, design iterations and commissioning</summary>
-      <div class="inner">
-      <ul>
-        <li><strong>Requirements.</strong> Target velocity over the process zone, a flow direction that carries spatter clear of the plate rather than across it, and a geometry that fits a machine which already exists.</li>
-        <li><strong>Design.</strong> Developed inlet nozzle and diffuser geometry in <strong>CATIA V5</strong>, iterating nozzle arrangement, outlet cross-section and flow-straightening features to convert a concentrated inlet stream into an even, directed curtain across the full build area.</li>
-        <li><strong>CFD analysis.</strong> Modelled the chamber flow in <strong>ANSYS Fluent</strong>, then read velocity contours and streamlines at the powder-bed plane to find and remove the recirculation zones and stagnation points where spatter settles instead of being carried out.</li>
-        <li><strong>Iteration against simulation.</strong> Successive geometry variants through CFD, selected on evidence. That loop is what separates a designed component from a fabricated guess.</li>
-        <li><strong>Physical validation.</strong> Built printed prototypes of the selected geometry and ran smoke-flow tests on a rig before committing to the machine.</li>
-        <li><strong>Material choice driven by the thermal case.</strong> Because platform heating was coming, I took the nozzles in <strong>metal rather than polymer</strong> and made them additively, so the geometry CFD had selected could be built as drawn and still tolerate a hot chamber. The constraint set the process, not the other way round.</li>
-        <li><strong>Manufacture.</strong> Produced the component on a <strong>TRUMPF TruPrint 1000</strong>, monitoring the build live (recoater pass, laser exposure and melt-pool behaviour) against the parameter set on the machine control screen.</li>
-        <li><strong>Integration and commissioning.</strong> Post-processed and integrated the assembly into the ALC2, and verified operation on live builds. The system subsequently carried the full thesis campaign at argon 4 m/s and &lt; 200 ppm residual oxygen.</li>
-      </ul>
-
-      <figure data-slot="VID-F" class="wide">
-        <video controls preload="none" poster="assets/img/vid-f-poster.jpg?v=19">
-          <source src="assets/video/vid-f-printing.mp4?v=19" type="video/mp4">
-        </video>
-        <figcaption>The component being built on a TRUMPF TruPrint 1000. Recoater pass, laser exposure and melt pool through the laser-safety window, with the live build parameters on the control screen.</figcaption>
-      </figure>
-      </div>
-    </details>
-
-      <div class="split rev stackfig">
-        <div>
-          <figure data-slot="FIG-08">
-            <img loading="lazy" decoding="async" src="assets/img/fig-08.webp" alt="Three photographs: the gas inlet component as-built with support structures, the finished component after post-processing, and the assembly integrated on the machine" width="1700" height="619">
-            <figcaption>As-built with supports, finished component, and the assembly integrated on the machine.</figcaption>
-          </figure>
-        </div>
-        <div>
-          <h3>Key contribution &amp; results</h3>
-
-          <div class="table-wrap">
-            <table class="t-key stack">
-              <tbody>
-                <tr><td data-label="Metric">Spatter management</td><td data-label="Result">Active evacuation of molten spatter away from the build platform, instead of redeposition onto the powder bed</td></tr>
-                <tr><td data-label="Metric">Flow field</td><td data-label="Result">Recirculation and stagnation zones at the powder-bed plane identified in CFD and designed out</td></tr>
-                <tr><td data-label="Metric">Process atmosphere</td><td data-label="Result">Stable argon flow at <strong>4 m/s</strong> with <strong>&lt; 200 ppm</strong> residual oxygen sustained across full builds</td></tr>
-                <tr><td data-label="Metric">Design for a later upgrade</td><td data-label="Result">Metal, additively manufactured nozzles specified so the assembly would tolerate the build platform heating the laboratory planned to fit afterwards</td></tr>
-                <tr><td data-label="Metric">Manufacture</td><td data-label="Result">Component produced by PBF-LB/M and post-processed in-house, with the build monitored live against its parameter set</td></tr>
-                <tr><td data-label="Metric">Delivery</td><td data-label="Result">Designed, simulated, manufactured and integrated: complete component lifecycle on operating research hardware</td></tr>
-                <tr><td data-label="Metric">Downstream validation</td><td data-label="Result">The system carried the entire FeSi6.5 thesis campaign and the resulting peer-reviewed publication</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="note">
-        <span class="label">Why this project is the differentiator</span>
-        <p>Most AM engineers optimise parameters <em>on</em> a machine. This improved the machine itself, from requirement through CAD, CFD, prototype, validation and commissioning. The proof it worked is that the research it enabled was published.</p>
-      </div>
-    </article>
-
-    <!-- ============================ PROJECT 03 ============================ -->
-    <article class="project reveal" id="cocr">
+    <article class="project reveal" id="thermal" data-cat="materials">
       <div class="project-head">
         <span class="num">Project 03</span>
-        <h2>Porosity Minimisation in DMLS Cobalt-Chromium for Medical Implants</h2>
-        <p class="facts">B.E. Thesis · Direct Metal Laser Sintering (DMLS) · Taguchi Design of Experiments</p>
+        <h2>How printed aluminium expands when it gets hot (AlSi10Mg)</h2>
+        <p class="facts">Project during the Master&rsquo;s · Aalen University · 2023/24</p>
       </div>
+
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>Without knowing how much a printed part expands, nobody can set its clearances.</dd></div>
+          <div><dt>My part</dt><dd>I planned the test matrix, prepared the specimens and evaluated the data.</dd></div>
+          <div><dt>Tools</dt><dd>Test matrix with 30 specimen geometries; dilatometry and TMA data up to 400&nbsp;&deg;C.</dd></div>
+          <div><dt>Result</dt><dd>Printed AlSi10Mg shows an expansion peak near 230&nbsp;&deg;C. Heat treatment by the supervisors, 4 hours at 300&nbsp;&deg;C, flattened it.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="SUM-THERMAL">
+          <img loading="lazy" decoding="async" src="assets/img/sum-thermal.webp" alt="Printed AlSi10Mg cylinders in three diameters and many lengths" width="576" height="576">
+          <figcaption>The printed AlSi10Mg specimens.</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Thermal Expansion of 3D-Printed AlSi10Mg, With and Without Heat Treatment</p>
+      
 
       <div class="glance">
-        <p class="role">B.E. thesis <span class="dot">·</span> lead author, four-person team <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> 02&ndash;05/2021</p>
-        <p class="outcome">Nine runs instead of twenty-seven. Mapped a tenfold porosity spread across the DMLS parameter space and identified which factor actually governs it.</p>
-        <ul><li><span class="n">2.8%</span><span class="l">porosity at the best<br>parameter set</span></li><li><span class="n">10&times;</span><span class="l">spread across the array<br>2.8% to 27.06%</span></li><li><span class="n">9 of 27</span><span class="l">runs needed<br>Taguchi L9 design</span></li></ul>
-      </div>
-
-      <div class="split stackfig">
-        <div>
-          <h3>Problem statement</h3>
-          <p>Co-Cr is a standard alloy for load-bearing implants (hip and knee joints, dental bridgework, stents) because it is biocompatible, corrosion-resistant and hard. Producing it by DMLS unlocks patient-specific geometry.</p>
-          <p>But porosity in an implant is not cosmetic: pores are fatigue crack initiation sites in a component required to survive millions of load cycles inside a human body, and Co-Cr already has low ductility.</p>
-          <p><strong>The task:</strong> determine which DMLS parameters actually govern porosity in Co-Cr, rank them by influence, and identify the low-porosity operating region, using a statistically structured method rather than an unaffordable full-factorial campaign.</p>
-        </div>
-        <div>
-          <figure data-slot="FIG-05">
-            <img loading="lazy" decoding="async" src="assets/img/fig-05.webp" alt="Two AFM pore distribution maps of Co-Cr: sample 6 at 2.8 percent porosity beside sample 8 at 27.06 percent, each labelled with its parameters and scan area" width="1700" height="868">
-            <figcaption>Co-Cr pore distribution at the best and worst parameter sets of the L9 array: a ~10× spread from parameter choice alone. Scan areas differ (5 × 5 µm and 10 × 10 µm) and are labelled on each panel.</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <details class="more">
-      <summary>How it was done: the Taguchi L9 design and measurement chain</summary>
-      <div class="inner">
-      <ul>
-        <li><strong>Taguchi L9 orthogonal array.</strong> Three parameters at three levels: <strong>laser power (170 / 270 / 370 W)</strong>, <strong>scan speed (250 / 350 / 450 mm/s)</strong>, <strong>hatch spacing (0.15 / 0.25 / 0.35 mm)</strong>. Nine runs instead of the 27 a full factorial needs, because machine time and powder were the binding constraints.</li>
-        <li><strong>Sample manufacture.</strong> Built the full Co-Cr specimen set by DMLS across all nine parameter sets, executed in randomised order to avoid confounding by build drift.</li>
-        <li><strong>Multi-method porosity quantification.</strong> Had porosity measured by <strong>micro-CT scanning</strong> and <strong>localised mass measurement</strong> at an external facility, cross-checking the two rather than relying on a single technique.</li>
-        <li><strong>Nanoscale characterisation.</strong> <strong>Atomic Force Microscopy (AFM)</strong> scans, also run externally, mapped pore distribution, area, volume and perimeter per sample. I analysed the resulting data using threshold and watershed grain-detection for automated pore identification.</li>
-        <li><strong>Defect-mechanism reasoning.</strong> Separated <strong>keyhole porosity</strong> (spherical, excessive energy density collapsing the vapour depression) from <strong>lack-of-fusion porosity</strong> (irregular, insufficient melt-pool overlap). These sit at opposite ends of the energy-density scale and need opposite corrections.</li>
-        <li><strong>Statistical analysis.</strong> Signal-to-noise ratio analysis (smaller-the-better), ANOVA and contour-plot response surfaces.</li>
-      </ul>
-      </div>
-    </details>
-
-      <div class="split rev">
-        <div>
-          <figure data-slot="FIG-06">
-            <img loading="lazy" decoding="async" src="assets/img/fig-06.webp" alt="Main effects plot for signal-to-noise ratios showing scan speed with the steepest response" width="720" height="480">
-            <figcaption>S/N response: scan speed dominates porosity (Δ 9.31) over laser power (3.87) and hatch spacing (3.31).</figcaption>
-          </figure>
-        </div>
-        <div>
-          <h3>Key contribution &amp; results</h3>
-          <div class="table-wrap">
-            <table class="t-key stack">
-              <tbody>
-                <tr><td data-label="Metric">Experimental efficiency</td><td data-label="Result"><strong>9 runs instead of 27</strong>, 67% less machine time and powder</td></tr>
-                <tr><td data-label="Metric">Porosity range across the array</td><td data-label="Result"><strong>2.8% to 27.06%</strong>, nearly a <strong>10× spread</strong> from parameter choice alone</td></tr>
-                <tr><td data-label="Metric">Best measured result</td><td data-label="Result"><strong>2.8% porosity</strong> at 270 W / 450 mm/s / 0.15 mm hatch</td></tr>
-                <tr><td data-label="Metric">Dominant factor</td><td data-label="Result"><strong>Scan speed</strong>, S/N delta 9.31 against 3.87 for laser power and 3.31 for hatch spacing</td></tr>
-                <tr><td data-label="Metric">Factor ranking</td><td data-label="Result">Scan speed (1) → Laser power (2) → Hatch spacing (3)</td></tr>
-                <tr><td data-label="Metric">Characterisation</td><td data-label="Result">Micro-CT, localised mass measurement and AFM pore mapping, measured externally and cross-validated</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="note">
-        <span class="label">The engineering conclusion</span>
-        <p>Scan speed dominates porosity by roughly 2.5× over the next factor. That is not the intuitive answer: laser power is what most operators reach for first. Knowing the ranking is what makes the process controllable.</p>
-      </div>
-
-      <p><strong>Why it still matters.</strong> This is where the method was set: orthogonal design, cross-validated measurement, and reasoning about defect mechanisms rather than guessing at parameters. The same discipline produced the FeSi6.5 result four years later, on a harder alloy.</p>
-    </article>
-
-
-    <!-- ============================ PROJECT 04 ============================ -->
-    <article class="project reveal" id="cammount">
-      <div class="project-head">
-        <span class="num">Project 04</span>
-        <h2>Purpose-Built Camera Mount for a Laser Processing Head</h2>
-        <p class="facts">Free-time project <span class="dot">·</span> self-initiated design and build</p>
-      <p class="facts"><strong>Where:</strong> LaserApplication Center, Hochschule Aalen &middot; <strong>When:</strong> March 2023, as a student</p>
-      </div>
-
-      <div class="split stackfig">
-        <div>
-          <p>Watching the melt pool during laser processing on a TRUMPF TruLaser Cell 3000 needs the camera held in one fixed, repeatable position. The lab was using a general-purpose articulated arm: it drifted, it fouled the optics, and it had to be re-aimed at the start of every session.</p>
-          <p>So I made a dedicated one: sketched it, modelled it, printed it in-house and fitted and aligned it myself, about a week from first sketch to working mount. The slotted arms let you set the angle once; after that it locks and stays where you put it.</p>
-          <p class="muted small">Free-time work, start to finish: sketch, CAD, print, fit, align. A small project, and the shortest example of how I work: notice the thing everyone has stopped noticing, then fix it properly.</p>
-        </div>
-        <div>
-          <figure data-slot="FIG-16">
-            <img loading="lazy" decoding="async" src="assets/img/fig-16.webp" alt="Three photographs: the original articulated arm holding a camera, the replacement bracket being 3D printed, and the finished orange bracket mounted on the laser head" width="1800" height="653">
-            <figcaption>From a borrowed articulated arm to a printed bracket made for the job.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============================ PROJECT 05 ============================ -->
-    <article class="project reveal" id="thermal">
-      <div class="project-head">
-        <span class="num">Project 05</span>
-        <h2>Thermal Expansion of 3D-Printed AlSi10Mg, With and Without Heat Treatment</h2>
-        <p class="facts">Project work during the Master's &middot; Thermal characterisation</p>
-      </div>
-
-      <div class="glance">
-        <p class="role">Project work during the Master&rsquo;s <span class="dot">·</span> two-person team, I led specimen design, heat treatment and dilatometry <span class="dot">·</span> winter semester 2023/24</p>
+        <p class="role">Project work during the Master&rsquo;s <span class="dot">·</span> I planned the test matrix, prepared the specimens and evaluated the data <span class="dot">·</span> winter semester 2023/24</p>
         <p class="outcome">How heat treatment changes the thermal expansion of printed AlSi10Mg: the number an aerospace mechanism needs before its clearances can be set.</p>
         <ul><li><span class="n">30</span><span class="l">specimen geometry matrix<br>5 to 50 mm, three diameters</span></li><li><span class="n">300 °C</span><span class="l">heat treatment,<br>four hours</span></li><li><span class="n">400 °C</span><span class="l">expansion measured to,<br>dilatometry and TMA</span></li></ul>
       </div>
 
       <p class="facts">
           <strong>Where:</strong> Hochschule Aalen (Aalen University) &middot; <strong>Supervisor:</strong> Prof. Dr. Markus Merkel<br>
-          <strong>Presented</strong> January 2024 · two-person project with Anusha Arulalan
+          <strong>Presented</strong> January 2024 · together with Anusha Arulalan
         </p>
 
       <div class="split stackfig">
@@ -431,56 +391,200 @@
         </div>
         <div>
           <figure data-slot="FIG-17">
-            <img loading="lazy" decoding="async" src="assets/img/fig-17.webp" alt="Three photographs: printed AlSi10Mg cylindrical specimens on a plate, the muffle furnace used for heat treatment, and a specimen loaded in the dilatometer" width="1800" height="653">
-            <figcaption>Specimens printed, heat treated, then measured. All three steps carried out in-house.</figcaption>
+            <img loading="lazy" decoding="async" src="assets/img/fig-17.webp" alt="Printed specimens, the furnace, and a specimen in the dilatometer" width="1800" height="653">
+            <figcaption>Specimens printed, then heat treatment by the supervisors, then measurement.</figcaption>
           </figure>
         </div>
       </div>
 
-      <details class="more">
-      <summary>How it was done: specimen matrix, heat treatment and dilatometry</summary>
+      <h3>How it was done: specimen matrix, heat treatment and dilatometry</h3>
       <div class="inner">
       <ul>
         <li><strong>Specimen matrix.</strong> Cylinders spanning lengths of 5 to 50&nbsp;mm at diameters of 5, 7.5 and 10&nbsp;mm, so that any geometry dependence in the result would show up rather than hide.</li>
-        <li><strong>Printing.</strong> Built on an <strong>SLM Solutions SLM 280HL</strong> (280 &times; 280 &times; 350&nbsp;mm&sup3;, twin laser) using the qualified AlSi10Mg parameter set at 60&nbsp;&micro;m layers, rated to 99.4% minimum relative density. CAD in CATIA V5, build preparation in Materialise Magics.</li>
-        <li><strong>Heat treatment.</strong> Half the set held at <strong>300&nbsp;&deg;C for four hours</strong> in a Nabertherm muffle furnace, then cooled gradually. The other half kept as-built as the control.</li>
+        <li><strong>Printing.</strong> We printed the specimens on an <strong>SLM Solutions SLM 280HL</strong> (280 &times; 280 &times; 350&nbsp;mm&sup3;, twin laser) with the help of the machine supervisor, using an established AlSi10Mg parameter set at 60&nbsp;&micro;m layers, rated to 99.4% minimum relative density. CAD in CATIA V5, build preparation in Materialise Magics.</li>
+        <li><strong>Heat treatment.</strong> Half the set: heat treatment by the supervisors, 4 hours at 300&nbsp;&deg;C, then gradual cooling. The other half kept as-built as the control.</li>
         <li><strong>Measurement.</strong> Thermal expansion measured to 400&nbsp;&deg;C at 5&nbsp;K/min on a <strong>NETZSCH DIL 402 Supreme</strong> dilatometer, resolving length change to 0.1&nbsp;nm, and cross-checked on a <strong>METTLER TOLEDO TMA/SDTA 2+</strong>.</li>
       </ul>
 
       <figure data-slot="FIG-18" class="wide">
-        <img loading="lazy" decoding="async" src="assets/img/fig-18.webp" alt="Two charts of coefficient of thermal expansion against temperature for AlSi10Mg, as-built on the left and after heat treatment on the right, showing the as-built peak flattening out" width="1900" height="703">
-        <figcaption>Coefficient of thermal expansion against temperature. As-built material shows a pronounced peak near 235&nbsp;&deg;C, reaching about 5.2&nbsp;&times;&nbsp;10&#8315;&#8309;&nbsp;K&#8315;&sup1;; after heat treatment the curve settles to a steady 2.5 to 3.0. Note the two charts use different y-axis scales.</figcaption>
+        <img loading="lazy" decoding="async" src="assets/img/fig-18.webp" alt="Expansion against temperature, before and after heat treatment" width="1900" height="703">
+        <figcaption>Coefficient of thermal expansion against temperature. As-built material shows a pronounced peak near 230&nbsp;&deg;C, reaching about 5.2&nbsp;&times;&nbsp;10&#8315;&#8309;&nbsp;K&#8315;&sup1;; after heat treatment the curve settles to a steady 2.5 to 3.0. Note the two charts use different y-axis scales.</figcaption>
       </figure>
       </div>
-    </details>
 
       <h3>What it showed</h3>
       <p>As-built AlSi10Mg does not expand steadily. Its expansion coefficient climbs to a marked peak around 230&nbsp;&deg;C, which is the printed microstructure relieving itself as it warms. After four hours at 300&nbsp;&deg;C that peak largely flattens and the material behaves predictably across the whole range.</p>
       <p>For a designer this is the practical point: <strong>an as-built printed part and a heat-treated one are not the same material thermally</strong>, and clearances calculated from handbook aluminium data will be wrong for both. Measure the condition you intend to fly.</p>
-
-      <div class="note">
-        <span class="label">Why this project earns its place</span>
-        <p>It is the only work here on a second alloy family, a second industrial machine and a completely different measurement discipline. Same habit throughout: design the specimen set so the answer cannot hide, then measure it properly.</p>
-      </div>
+        </div>
+      </details>
     </article>
 
-
-    <!-- ======================= EARLIER DESIGN AND BUILD ======================= -->
-    <section class="section" style="border:0;padding-bottom:.4rem">
-      <h2>Earlier design and build work</h2>
-      <p class="lede">Three projects from 2019 and 2020 in India, before the move to Germany and to metal additive manufacturing. Each is set out as situation, task, action and result, with scope and deliverables stated up front.</p>
-    </section>
-
-    <!-- ============================ PROJECT 06 ============================ -->
-    <article class="project reveal" id="delta">
+    <article class="project reveal" id="cocr" data-cat="materials process">
       <div class="project-head">
-        <span class="num">Project 06</span>
-        <h2>Delta-Type 3D Printer for a Biodegradable Bagasse Composite</h2>
-        <p class="facts">Sustainable product development using additive manufacturing <span class="dot">·</span> design, build and commissioning</p>
+        <span class="num">Project 04</span>
+        <h2>What causes pores in printed cobalt-chrome</h2>
+        <p class="facts">Bachelor&rsquo;s thesis · Jeppiaar Institute of Technology, Chennai · 2021</p>
       </div>
 
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>Pores in a laser-printed implant can start cracks. Which printer setting causes them?</dd></div>
+          <div><dt>My part</dt><dd>I planned nine tests instead of 27, evaluated the data and ranked the settings with S/N ratio and ANOVA.</dd></div>
+          <div><dt>Tools</dt><dd>Taguchi L9 plan, S/N ratio, ANOVA.</dd></div>
+          <div><dt>Result</dt><dd>Porosity lowered from 27.06&nbsp;% to 2.8&nbsp;%. Scan speed had the largest effect.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="FIG-05">
+          <img loading="lazy" decoding="async" src="assets/img/fig-05.webp" alt="Pore maps of cobalt-chrome: 2.8 percent beside 27.06 percent porosity" width="1700" height="868">
+          <figcaption>Pore maps: best setting with 2.8&nbsp;% porosity (left), worst with 27.06&nbsp;% (right).</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Porosity Minimisation in DMLS Cobalt-Chromium for Medical Implants</p>
+      
+
       <div class="glance">
-        <p class="role">Machine design and build <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> 2019 to 2020</p>
+        <p class="role">Bachelor&rsquo;s thesis, team project <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> 02&ndash;05/2021</p>
+        <p class="outcome">With nine tests instead of 27, I found the setting that matters most for porosity and lowered it from 27.06% to 2.8%.</p>
+        <ul><li><span class="n">2.8%</span><span class="l">porosity at the best<br>parameter set</span></li><li><span class="n">10&times;</span><span class="l">spread across the array<br>2.8% to 27.06%</span></li><li><span class="n">9 of 27</span><span class="l">runs needed<br>Taguchi L9 design</span></li></ul>
+      </div>
+
+      <div class="inner">
+          <h3>Situation</h3>
+          <p>Co-Cr is a standard alloy for load-bearing implants (hip and knee joints, dental bridgework, stents) because it is biocompatible, corrosion-resistant and hard. Producing it by DMLS unlocks patient-specific geometry.</p>
+          <p>But porosity in an implant is not cosmetic: pores are fatigue crack initiation sites in a component required to survive millions of load cycles inside a human body, and Co-Cr already has low ductility.</p>
+          <h3>Task</h3>
+          <p>My task was to find out which printer settings control porosity in cobalt-chrome, to rank them by influence and to find the range with the fewest pores. Machine time and powder were limited, so a full test plan with 27 runs was not possible.</p>
+        </div>
+
+      <h3>Action</h3>
+      <div class="inner">
+      <ul>
+        <li><strong>I planned the tests.</strong> I chose a Taguchi L9 plan with three settings at three levels each: <strong>laser power (170 / 270 / 370 W)</strong>, <strong>scan speed (250 / 350 / 450 mm/s)</strong> and <strong>hatch spacing (0.15 / 0.25 / 0.35 mm)</strong>. That is nine tests instead of 27. The specimens were built by DMLS with these nine settings.</li>
+        <li><strong>I ranked the settings.</strong> I used the signal-to-noise ratio (smaller is better), ANOVA and contour plots.</li>
+      </ul>
+      </div>
+
+      <h3>Data</h3>
+      <div class="inner">
+      <ul>
+        <li><strong>Porosity data.</strong> Micro-CT and local mass measurement, two methods that check each other.</li>
+        <li><strong>Pore maps.</strong> Atomic force microscope (AFM) scans show the distribution, area, volume and perimeter of the pores.</li>
+        <li><strong>Pore types.</strong> Keyhole pores are round and come from too much energy. Lack-of-fusion pores are irregular and come from melt pools that overlap too little. They need opposite corrections.</li>
+      </ul>
+      </div>
+
+      <div class="split rev">
+        <div>
+          <figure data-slot="FIG-06">
+            <img loading="lazy" decoding="async" src="assets/img/fig-06.webp" alt="Chart: scan speed has the steepest effect on porosity" width="720" height="480">
+            <figcaption>S/N response: scan speed dominates porosity (Δ 9.31) over laser power (3.87) and hatch spacing (3.31).</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Result</h3>
+          <div class="table-wrap">
+            <table class="t-key stack">
+              <tbody>
+                <tr><td data-label="Metric">Experimental efficiency</td><td data-label="Result"><strong>9 runs instead of 27</strong>, 67% less machine time and powder</td></tr>
+                <tr><td data-label="Metric">Porosity range across the array</td><td data-label="Result"><strong>2.8% to 27.06%</strong>, nearly a <strong>10× spread</strong> from parameter choice alone</td></tr>
+                <tr><td data-label="Metric">Best measured result</td><td data-label="Result"><strong>2.8% porosity</strong> at 270 W / 450 mm/s / 0.15 mm hatch</td></tr>
+                <tr><td data-label="Metric">Dominant factor</td><td data-label="Result"><strong>Scan speed</strong>, S/N delta 9.31 against 3.87 for laser power and 3.31 for hatch spacing</td></tr>
+                <tr><td data-label="Metric">Factor ranking</td><td data-label="Result">Scan speed (1) → Laser power (2) → Hatch spacing (3)</td></tr>
+                <tr><td data-label="Metric">Characterisation</td><td data-label="Result">Micro-CT, localised mass measurement and AFM pore mapping</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="project reveal" id="cammount" data-cat="design">
+      <div class="project-head">
+        <span class="num">Project 05</span>
+        <h2>Camera mount for a laser head</h2>
+        <p class="facts">Free-time project · Aalen University, LaserApplication Center · March 2023</p>
+      </div>
+
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>The camera arm on the laser machine drifted and had to be aimed again before every session.</dd></div>
+          <div><dt>My part</dt><dd>Sketch, CAD model, 3D printing, fitting and alignment.</dd></div>
+          <div><dt>Tools</dt><dd>CAD, plastic 3D printing.</dd></div>
+          <div><dt>Result</dt><dd>About one week from the first sketch to the working mount. The angle is set once and then locks.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="SUM-CAMMOUNT">
+          <img loading="lazy" decoding="async" src="assets/img/card-mount.webp" alt="Orange 3D-printed camera mount on the laser head" width="576" height="360">
+          <figcaption>The finished mount on the laser head.</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Purpose-Built Camera Mount for a Laser Processing Head</p>
+      
+
+      <div class="split stackfig">
+        <div>
+          <p>Watching the melt pool during laser processing on a TRUMPF TruLaser Cell 3000 needs the camera held in one fixed, repeatable position. The lab was using a general-purpose articulated arm: it drifted, it fouled the optics, and it had to be re-aimed at the start of every session.</p>
+          <p>So I made a dedicated one: sketched it, modelled it, printed it in-house and fitted and aligned it myself, about a week from first sketch to working mount. The slotted arms let you set the angle once; after that it locks and stays where you put it.</p>
+          <p class="muted small">Free-time work from start to finish: sketch, CAD, print, fit, align.</p>
+        </div>
+        <div>
+          <figure data-slot="FIG-16">
+            <img loading="lazy" decoding="async" src="assets/img/fig-16.webp" alt="Old camera arm, the mount being printed, and the finished mount" width="1800" height="653">
+            <figcaption>From a borrowed articulated arm to a printed bracket made for the job.</figcaption>
+          </figure>
+        </div>
+      </div>
+        </div>
+      </details>
+    </article>
+
+    <section class="earlier" id="earlier">
+      <h2>Earlier projects</h2>
+      <p class="muted">Three projects from 2019 and 2020 in India.</p>
+    </section>
+
+    <article class="project reveal" id="delta" data-cat="design">
+      <div class="project-head">
+        <span class="num">Project 06</span>
+        <h2>A 3D printer for sugarcane waste</h2>
+        <p class="facts">Jeppiaar Institute of Technology, Chennai · 2019 to 2020</p>
+      </div>
+
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>Sugarcane fibre (bagasse) with adhesive is a paste. Ordinary 3D printers cannot print it.</dd></div>
+          <div><dt>My part</dt><dd>Concept, complete drawing set by hand, parts, assembly and first start-up: mostly my own work, with support from my supervisors.</dd></div>
+          <div><dt>Tools</dt><dd>Technical drawing, delta kinematics, workshop.</dd></div>
+          <div><dt>Result</dt><dd>A working printer built from 25 pieces. It printed a first layer of bagasse.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="PHOTO-DELTA-MACHINE">
+          <img loading="lazy" decoding="async" src="assets/img/delta-machine.webp" alt="The finished delta printer, and its nozzle laying a first layer of bagasse" width="1010" height="653">
+          <figcaption>The finished printer, and its first layer.</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Delta-Type 3D Printer for a Biodegradable Bagasse Composite</p>
+      
+
+      <div class="glance">
+        <p class="role">Machine design and build, mostly my own work with support from my supervisors <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> 2019 to 2020</p>
         <p class="outcome">A 3D printer built from a blank sheet of paper to extrude fine sugarcane bagasse powder bound with an adhesive. The output is biodegradable, the feedstock is agricultural waste, and the machine to do it did not exist to be bought.</p>
         <ul><li><span class="n">9</span><span class="l">part types, 25 pieces<br>in the bill of materials</span></li><li><span class="n">1:1</span><span class="l">every part drawn full size,<br>all sizes in mm</span></li><li><span class="n">2020</span><span class="l">built, commissioned<br>and printing bagasse</span></li></ul>
       </div>
@@ -491,25 +595,17 @@
         <strong>Feedstock:</strong> fine bagasse powder with an adhesive binder <span class="dot">·</span> <strong>Drawing set dated</strong> 27 February 2020 <span class="dot">·</span> <strong>Site:</strong> Jeppiaar Institute of Technology, Chennai
       </p>
 
-      <div class="split stackfig">
-        <div>
+      <div class="inner">
           <h3>Situation</h3>
           <p>Additive manufacturing is sold as the sustainable way to make things, and nearly all of that argument is about the shape of the part. Less swarf, lighter structures, no tooling. It says far less about what the part is made of.</p>
           <p>Bagasse is the fibre left over once sugarcane has been crushed for its juice, and a mill produces it by the tonne as a by-product. It is already pressed into moulded tableware, so the material is known to behave. Printing with it is a different question, and there is no printer on a shelf that will do it.</p>
           <figure data-slot="PHOTO-DELTA-BAGASSE" class="capped-narrow at-start">
-            <img loading="lazy" decoding="async" src="assets/img/delta-bagasse.webp" alt="A shallow glass dish heaped with treated sugarcane bagasse, a white, fine and fibrous powder" width="397" height="292">
+            <img loading="lazy" decoding="async" src="assets/img/delta-bagasse.webp" alt="Glass dish with fine white bagasse powder" width="397" height="292">
             <figcaption>The material: treated sugarcane bagasse as a fine powder. Bound with an adhesive, it is what the printer extrudes.</figcaption>
           </figure>
           <h3>Task</h3>
           <p>Build a working 3D printer that lays down a biodegradable material made from agricultural waste. Build it from first principles rather than modifying a kit, so that every constraint in the machine is one I chose and can account for.</p>
         </div>
-        <div>
-          <figure data-slot="PHOTO-DELTA-MACHINE" class="capped">
-            <img loading="lazy" decoding="async" src="assets/img/delta-machine.webp" alt="Two photographs of the delta printer: on the left the complete machine on its hexagonal wooden base, six vertical rods, three pairs of arms and the extruder at the effector; on the right the same effector part way through a print, laying a closed outline of pale bagasse composite on the bed" width="1010" height="653">
-            <figcaption>The machine as built, and the same machine printing. Six vertical rods, three sliders and three pairs of arms converge on one small effector, which carries the extruder. The right-hand frame is that effector laying a first layer in bagasse composite.</figcaption>
-          </figure>
-        </div>
-      </div>
 
       <h3>Action</h3>
       <div class="inner">
@@ -523,7 +619,7 @@
       </div>
 
       <figure data-slot="PHOTO-DELTA-DWG" class="wide">
-        <img loading="lazy" decoding="async" src="assets/img/delta-drawings.webp" alt="Two hand-drawn engineering sheets: an exploded assembly of the delta printer with a nine-part bill of materials, and a set of dimensioned part drawings at scale 1:1 with a second copy of the bill of materials" width="1800" height="655">
+        <img loading="lazy" decoding="async" src="assets/img/delta-drawings.webp" alt="Two hand-drawn sheets: exploded view and part drawings" width="1800" height="655">
         <figcaption>The full drawing set. On the left, the exploded assembly and its bill of materials: base frame, base rectangles, extruder ring, slider supports, extruder holder, rod sliders, extruder bars, rods and top mount. On the right, the same nine parts drawn and dimensioned at 1:1.</figcaption>
       </figure>
 
@@ -532,21 +628,43 @@
 
       <div class="note">
         <span class="label">Capabilities demonstrated</span>
-        <p>Machine design from first principles, delta kinematics, a complete dimensioned drawing set, design for repeated parts, mechanical assembly, and commissioning a process on a feedstock with no established parameters. The same order of problem returned five years later in FeSi6.5: in both cases the answer sat in the process window, not in the hardware.</p>
+        <p>Machine design from first principles, delta kinematics, a complete dimensioned drawing set, design for repeated parts, mechanical assembly, and commissioning a process on a feedstock with no established parameters.</p>
       </div>
+        </div>
+      </details>
     </article>
 
-    <!-- ============================ PROJECT 07 ============================ -->
-    <article class="project reveal" id="bicycle">
+    <article class="project reveal" id="bicycle" data-cat="design">
       <div class="project-head">
         <span class="num">Project 07</span>
-        <h2>Utility Bicycle, Designed and Fabricated for SAEINDIA 2019</h2>
-        <p class="facts">Design, analysis and fabrication <span class="dot">·</span> SAEINDIA Southern Section Bicycle Design Competition</p>
+        <h2>Utility bicycle for a student competition</h2>
+        <p class="facts">SAEINDIA Southern Section Bicycle Design Competition · 2019</p>
       </div>
+
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>Design and build a bicycle that passes inspection and carries a rider.</dd></div>
+          <div><dt>My part</dt><dd>The design side: pencil layout, CAD model, structural analysis and the revised frame. Built with the team and the workshop.</dd></div>
+          <div><dt>Tools</dt><dd>CATIA V5, structural analysis, FMEA, design reviews.</dd></div>
+          <div><dt>Result</dt><dd>Passed the technical inspection first time and was ridden at the event in August 2019.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="PHOTO-BIKE">
+          <img loading="lazy" decoding="async" src="assets/img/bike-built.webp" alt="Hubert Antony beside the finished bicycle with number 28" width="1400" height="1050">
+          <figcaption>The finished bicycle at the competition.</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Utility Bicycle, Designed and Fabricated for SAEINDIA 2019</p>
+      
 
       <div class="glance">
         <p class="role">Design, analysis and fabrication <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> February to August 2019</p>
-        <p class="outcome">A utility bicycle I took from a pencil layout through CAD and structural analysis to a welded frame, then entered and ridden at a national student competition. The rulebook set the brief, so the design was constrained from the first line drawn.</p>
+        <p class="outcome">A utility bicycle I took from a pencil layout through CAD and structural analysis to a welded frame, then entered and ridden at a student design competition. The rulebook set the brief, so the design was constrained from the first line drawn.</p>
         <ul><li><span class="n">2019</span><span class="l">SAEINDIA Southern Section<br>Bicycle Design Competition</span></li><li><span class="n">6</span><span class="l">months, pencil layout<br>to the competition</span></li><li><span class="n">28</span><span class="l">entry number,<br>Kongu Engineering College</span></li></ul>
       </div>
 
@@ -557,20 +675,12 @@
         <strong>Host:</strong> Department of Mechanical Engineering and Automobile Engineering, Kongu Engineering College, Perundurai, Erode
       </p>
 
-      <div class="split stackfig">
-        <div>
+      <div class="inner">
           <h3>Situation</h3>
           <p>SAEINDIA Southern Section runs a bicycle design competition for engineering students. The brief is not open. The rulebook fixes the constraints, and an entry has to be designed on paper, modelled, fabricated, then brought to the event and put in front of judges who inspect it and ride it.</p>
           <h3>Task</h3>
           <p>Take a utility bicycle from a blank page to a machine that passes inspection and carries a rider, inside a fixed budget and the tooling available in the institute workshop. I owned the design side of it, from the first sketch to the frame that went to the welder.</p>
         </div>
-        <div>
-          <figure data-slot="PHOTO-BIKE" class="capped">
-            <img loading="lazy" decoding="async" src="assets/img/bike-built.webp" alt="Hubert Antony standing beside the finished bicycle, a bare welded tubular frame carrying competition number 28, on the lawn at the competition venue" width="1400" height="1050">
-            <figcaption>The finished bicycle at Kongu Engineering College in August 2019, carrying entry number 28.</figcaption>
-          </figure>
-        </div>
-      </div>
 
       <h3>Action</h3>
       <div class="inner">
@@ -578,16 +688,16 @@
           <li><strong>Layout in pencil first.</strong> I fixed the wheel positions, the main beam and the riding position by hand on 8 February, with the governing span marked at 46 cm. Changing geometry on paper costs a rubber. Changing it after the frame is welded costs a frame.</li>
           <li><strong>Frame modelled in CATIA V5.</strong> I built it as a sketch-driven solid rather than a dumb body, so that moving one dimension carries everything downstream of it instead of breaking the model.</li>
           <li><strong>Structural analysis, then redesign.</strong> I ran the analysis on the frame and reworked the design on what it returned rather than on what looked right. The second version is the one that matters; the first layout is an assumption until something tests it.</li>
-          <li><strong>Fabrication and entry.</strong> Tube cut, fitted and welded, then wheels, drivetrain, brakes and controls fitted and set up, built as a team with the workshop in-charges. Taken to Kongu Engineering College on 2 August 2019 and run as entry number 28.</li>
+          <li><strong>Fabrication and entry.</strong> Tube cut, fitted and welded, then wheels, drivetrain, brakes and controls fitted and set up, built as a team with the workshop in-charges, supervised by the head of the mechanical engineering department. Taken to Kongu Engineering College on 2 August 2019 and run as entry number 28.</li>
         </ul>
       </div>
 
       <figure data-slot="PHOTO-BIKE-PROC" class="wide">
-        <img loading="lazy" decoding="async" src="assets/img/bike-process.webp?v=19" alt="Three stages of the bicycle project: a pencil concept layout sketch marked 46 cm, the frame part way through modelling in CATIA V5 on a laptop screen, one member built up from its sketches, and the fabricated welded frame carrying number 28" width="1800" height="506">
+        <img loading="lazy" decoding="async" src="assets/img/bike-process.webp?v=20" alt="Pencil sketch, CATIA V5 model in progress, and the welded frame" width="1800" height="506">
         <figcaption>Six months in three frames: the pencil layout from February, the frame part way through modelling in CATIA V5 nine days later, and the welded frame at the event in August.</figcaption>
       </figure>
       <figure data-slot="PHOTO-BIKE-CAD" class="capped-narrow at-start">
-        <img loading="lazy" decoding="async" src="assets/img/bike-cad.webp" alt="The complete bicycle model in CATIA V5 in four views: isometric, top, front and side, each on CATIA's blue background" width="1200" height="856">
+        <img loading="lazy" decoding="async" src="assets/img/bike-cad.webp" alt="Complete bicycle model in CATIA V5, four views" width="1200" height="856">
         <figcaption>For reference: the complete bicycle model in CATIA V5, in isometric, top, front and side views.</figcaption>
       </figure>
 
@@ -598,15 +708,37 @@
         <span class="label">Capabilities demonstrated</span>
         <p>Concept layout, parametric solid modelling in CATIA V5, structural analysis, and a design revision driven by the analysis rather than filed alongside it. The frame that went to the welder was the second version, and it passed scrutineering first time.</p>
       </div>
+        </div>
+      </details>
     </article>
 
-    <!-- ============================ PROJECT 08 ============================ -->
-    <article class="project reveal" id="concept">
+    <article class="project reveal" id="concept" data-cat="design">
       <div class="project-head">
         <span class="num">Project 08</span>
-        <h2>Concept Vehicle Exterior Design, Automotive Styling Boot Camp</h2>
-        <p class="facts">Industry internship <span class="dot">·</span> ExpertsHub Industry Skill Development Centre, Bangalore</p>
+        <h2>Concept vehicle design</h2>
+        <p class="facts">Automotive Styling Boot Camp, Bangalore · January 2019</p>
       </div>
+
+      <div class="brief">
+        <div>
+          <dl>
+          <div><dt>Problem</dt><dd>Design the exterior of a concept vehicle as a team in 70 hours.</dd></div>
+          <div><dt>My part</dt><dd>I led the team and worked from the first sketches to surface models.</dd></div>
+          <div><dt>Tools</dt><dd>Marker, Procreate, digital surface modelling.</dd></div>
+          <div><dt>Result</dt><dd>My team won the design competition, and I was named Best Intern of the cohort.</dd></div>
+          </dl>
+        </div>
+        <figure data-slot="SUM-CONCEPT">
+          <img loading="lazy" decoding="async" src="assets/img/sum-concept.webp" alt="A concept car being sketched on a tablet" width="872" height="568">
+          <figcaption>The concept car on the tablet.</figcaption>
+        </figure>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <div class="tech-body">
+      <p class="facts"><strong>Full title:</strong> Concept Vehicle Exterior Design, Automotive Styling Boot Camp</p>
+      
 
       <div class="glance">
         <p class="role">Exterior design <span class="dot">·</span> 15 to 22 January 2019 <span class="dot">·</span> J.S.S. Academy of Technical Education, Bangalore</p>
@@ -632,7 +764,7 @@
         </div>
         <div>
           <figure data-slot="PHOTO-ASBC-AWARD" class="capped">
-            <img loading="lazy" decoding="async" src="assets/img/asbc-award.webp" alt="Two ExpertsHub ASBC certificates issued to J. Antony Hubert, a Certificate of Excellence and a Certificate of Internship, with the project competition trophy standing behind them, beside a second trophy reading Best Intern, Winter 2018-19" width="1800" height="797">
+            <img loading="lazy" decoding="async" src="assets/img/asbc-award.webp" alt="Two boot camp certificates and two trophies" width="1800" height="797">
             <figcaption>The Certificate of Excellence for the design project competition and the Certificate of Internship for the 70-hour programme, with both trophies. The competition trophy reads &ldquo;Winner of ASBC Winter 2018&rdquo;. The signature block is cropped out of this photograph.</figcaption>
           </figure>
         </div>
@@ -644,7 +776,7 @@
       </div>
 
       <figure data-slot="PHOTO-ASBC-SK" class="wide">
-        <img loading="lazy" decoding="async" src="assets/img/asbc-sketches.webp" alt="Two sketching photographs from the boot camp: a concept car being drawn on a tablet in Procreate with a stylus, and a marker sketch of a concept motorcycle on paper" width="1800" height="655">
+        <img loading="lazy" decoding="async" src="assets/img/asbc-sketches.webp" alt="Concept car on a tablet and marker sketch of a motorcycle" width="1800" height="655">
         <figcaption>Day one and day two: the concept car taking shape on the tablet, and a marker sketch of a concept motorcycle from the same week.</figcaption>
       </figure>
 
@@ -655,54 +787,47 @@
         <span class="label">Capabilities demonstrated</span>
         <p>Automotive sketching and rendering, digital sculpting, surface development, leading a small design team, and presenting a concept to an industry jury against a deadline, judged against the cohort and placed first. The underlying discipline carries into engineering work: resolve the form on paper before committing it to CAD. The camera mount above began as a sketch, and so did the bicycle frame.</p>
       </div>
+        </div>
+      </details>
     </article>
 
-    <!-- ============================ FURTHER WORK ============================ -->
-    <section class="section">
-      <h2>Further project work</h2>
-      <p><strong>Robotics and automation integration</strong>, 2018. Industry intern at iRobo Innovations, Chennai: end-to-end development and integration of automation systems for home and industrial products. Alongside it, an SAE workshop on reverse engineering, measuring physical parts and rebuilding them as parametric CAD models.</p>
-
+    <details class="tech further" data-cat="design">
+      <summary>Home automation internship, 2018</summary>
+      <div class="tech-body">
+      <p>One month at iRobo Innovations Pvt. Ltd., Chennai: automated electrical connections for home automation with an Arduino. Also an SAE workshop on reverse engineering.</p>
       <figure data-slot="VID-G" class="capped-narrow">
-        <video controls preload="none" width="480" height="660" poster="assets/img/vid-g-poster.jpg?v=19">
-          <source src="assets/video/vid-g-robotics.mp4?v=19" type="video/mp4">
+        <video controls preload="none" width="480" height="660" poster="assets/img/vid-g-poster.jpg?v=20">
+          <source src="assets/video/vid-g-robotics.mp4?v=20" type="video/mp4">
         </video>
         <figcaption>A bench test from that internship. A sensor module on the breadboard feeds an Arduino Uno, which drives the servo at the top of the frame. Triggering the sensor by hand steps the servo between positions, which is the whole control loop in miniature: read, decide, actuate.</figcaption>
       </figure>
-    </section>
+      </div>
+    </details>
 
   </div>
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot" id="contact">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h2>Let's discuss where this fits your team.</h2>
-        <p>I am seeking a <strong>process, application or R&amp;D engineering role in metal additive manufacturing</strong> with a manufacturer, machine builder or research-driven industrial group. That can be in Germany, elsewhere in Europe or further afield, and I am open to relocation.</p>
+        <h2>Open to roles in materials, testing, design and process engineering, in industry and research.</h2>
         <div class="btn-row">
-          <a class="btn" href="mailto:antonyhubert03@gmail.com">Request a technical discussion</a>
-          <a class="btn ghost" href="assets/Hubert_Antony_CV_2026.pdf?v=19">Download CV (PDF)</a>
+          <a class="btn" href="mailto:antonyhubert03@gmail.com">Email</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/antony-hubert" rel="me">LinkedIn</a>
+          <a class="btn ghost" href="assets/Hubert_Antony_CV_2026.pdf?v=20">Download CV</a>
         </div>
-        <p class="small muted">Full parameter studies, micrographs, topography data and build documentation are available on request.</p>
       </div>
-      <div>
-        <ul class="contact-list">
-          <li><span class="k">Email</span><span class="v"><a href="mailto:antonyhubert03@gmail.com">antonyhubert03@gmail.com</a></span></li>
-          <li><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/antony-hubert" rel="me">linkedin.com/in/antony-hubert</a></span></li>
-          <li><span class="k">Publication</span><span class="v"><a href="https://doi.org/10.1016/j.procir.2024.08.060">10.1016/j.procir.2024.08.060</a></span></li>
-          <li><span class="k">Location</span><span class="v">73430 Aalen, Germany · Open to Relocation</span></li>
-          <li><span class="k">Residence status</span><span class="v">Job-seeker residence permit (§ 20 AufenthG) · EU Blue Card with an employment contract</span></li>
-          <li><span class="k">Availability</span><span class="v">Immediate</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="colophon">
-      <span>Hubert Antony · M.Sc. Mechanical Engineer · Metal Additive Manufacturing · 73430 Aalen, Germany · Open to Relocation</span>
-      <span>Languages: German B1 to B2 · English fluent · Tamil C2</span>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><span class="v"><a href="mailto:antonyhubert03@gmail.com">antonyhubert03@gmail.com</a></span></li>
+        <li><span class="k">Location</span><span class="v">73430 Aalen, open to relocation anywhere in Germany</span></li>
+        <li><span class="k">Work permit</span><span class="v">Work permit &sect; 20 AufenthG, full-time work allowed. EU Blue Card with contract, no cost to the employer.</span></li>
+        <li><span class="k">Languages</span><span class="v">English C1 · German B1 · Tamil native</span></li>
+      </ul>
     </div>
   </div>
 </footer>
 
-<script src="js/site.js?v=19"></script>
+<script src="js/site.js?v=20"></script>
 </body>
 </html>

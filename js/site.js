@@ -3,8 +3,18 @@
    1. Show a labelled placeholder for any figure whose asset is not in the repo yet,
       so the site never renders a broken image. Drop the file in and it just works:
       no HTML edit required.
-   2. Same for the hero video: if it is absent, the hero collapses to a text block.
+   2. Let a reader open any figure at full size.
 */
+/* Words the script adds to the page, in the language of the page. */
+var DE = document.documentElement.lang === "de";
+var T = DE ? {
+  fit: "An Breite anpassen", actual: "Originalgröße", close: "Schließen",
+  zoom: "Zum Vergrößern auf das Bild klicken", play: "Video abspielen", pause: "Video anhalten", view: "Bildansicht"
+} : {
+  fit: "Fit to width", actual: "Actual size", close: "Close",
+  zoom: "Click on the image to enlarge", play: "Play this clip", pause: "Pause this clip", view: "Image viewer"
+};
+
 (function () {
   "use strict";
 
@@ -50,38 +60,6 @@
     }
   });
 
-  /* Hero video.
-     A still image sits behind it as the base layer. If the video is absent we simply
-     hide it and the still shows through. Only if BOTH are missing does the hero
-     collapse to a plain text block. */
-  var heroVid = document.querySelector(".hero-media video");
-  var heroImg = document.querySelector(".hero-media img");
-  if (heroVid) {
-    var hero = heroVid.closest(".hero");
-    var stillOk = function () { return heroImg && heroImg.complete && heroImg.naturalWidth > 0; };
-    var dropVideo = function () {
-      heroVid.classList.add("hidden");
-      if (!stillOk()) hero.classList.add("no-media");
-    };
-    heroVid.addEventListener("error", dropVideo, true);
-    heroVid.querySelectorAll("source").forEach(function (s) {
-      s.addEventListener("error", dropVideo);
-    });
-    var vsrc = heroVid.querySelector("source") && heroVid.querySelector("source").getAttribute("src");
-    if (vsrc && window.fetch) {
-      fetch(vsrc, { method: "HEAD" })
-        .then(function (r) { if (!r.ok) dropVideo(); })
-        .catch(dropVideo);
-    }
-  }
-  if (heroImg) {
-    heroImg.addEventListener("error", function () {
-      var h = heroImg.closest(".hero");
-      var v = h.querySelector("video");
-      if (!v || v.classList.contains("hidden")) h.classList.add("no-media");
-    });
-  }
-
   /* ---------- Click-to-zoom ----------
      Opens the figure at its full pixel size so labels, axes and scale bars are
      readable. Click anywhere, press Escape, or use Close to dismiss. */
@@ -91,9 +69,10 @@
     lb.className = "lb";
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", T.view);
     lb.innerHTML = '<div class="lb-bar"><span class="cap"></span>' +
-                   '<button type="button" data-fit>Fit to width</button>' +
-                   '<button type="button" data-close>Close</button></div><img alt="">';
+                   '<button type="button" data-fit>' + T.fit + '</button>' +
+                   '<button type="button" data-close>' + T.close + '</button></div><img alt="">';
     document.body.appendChild(lb);
     var lbImg = lb.querySelector("img"),
         lbCap = lb.querySelector(".cap"),
@@ -105,7 +84,7 @@
       fitted = on;
       lbImg.style.width = on ? "100%" : "";
       lbImg.style.maxWidth = on ? "1600px" : "none";
-      fitBtn.textContent = on ? "Actual size" : "Fit to width";
+      fitBtn.textContent = on ? T.actual : T.fit;
     }
     function open(img) {
       last = img;
@@ -151,7 +130,7 @@
       if (fc && !fc.querySelector(".zoom-hint")) {
         var h = document.createElement("span");
         h.className = "zoom-hint";
-        h.textContent = "Click on the image to enlarge";
+        h.textContent = T.zoom;
         fc.appendChild(document.createTextNode(" "));
         fc.appendChild(h);
       }
@@ -253,6 +232,7 @@
     var line = (head ? head.offsetHeight : 0) + nav.offsetHeight + 48;
     var id = null;
     for (var i = 0; i < sections.length; i++) {
+      if (sections[i].hidden) continue;
       if (sections[i].getBoundingClientRect().top <= line) id = sections[i].id;
     }
     setActive(id);
@@ -267,22 +247,88 @@
   update();
 })();
 
-/* ---- pause control for autoplaying loops (WCAG 2.2.2) ----
-   Anything that moves on its own for more than five seconds needs a way to
-   stop it. The clips are muted decoration, so they also pause off screen. */
+/* ---- projects: filter, and details that open from a link ----
+   A link such as projects.html#gasflow scrolls to the project and opens its
+   technical details. If a filter has hidden that project, the filter resets. */
 (function () {
   "use strict";
-  var vids = document.querySelectorAll("video[autoplay][loop]");
+  var projects = [].slice.call(document.querySelectorAll("article.project"));
+  if (!projects.length) return;
+  var bar = document.querySelector(".filters");
+  var buttons = bar ? [].slice.call(bar.querySelectorAll("button")) : [];
+  var status = bar && bar.querySelector("[role=status]");
+  var earlier = document.getElementById("earlier");
+  var further = document.querySelector(".further");
+
+  function matches(el, f) { return f === "all" || (" " + el.dataset.cat + " ").indexOf(" " + f + " ") > -1; }
+  function apply(f, quiet) {
+    var shown = 0, late = 0;
+    projects.forEach(function (p) {
+      var on = matches(p, f);
+      p.hidden = !on;
+      if (on) { shown++; p.classList.add("in"); }
+      if (on && earlier && earlier.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) late++;
+      var a = document.querySelector('.subnav a[href="#' + p.id + '"]');
+      if (a) a.parentNode.hidden = !on;
+    });
+    if (further) further.hidden = !matches(further, f);
+    if (earlier) earlier.hidden = !late;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === f)); });
+    if (status && !quiet) status.textContent = shown + " " + (shown === 1 ? status.dataset.one : status.dataset.many);
+    window.dispatchEvent(new Event("resize"));
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.filter); });
+  });
+
+  function openFromHash() {
+    var id = window.location.hash.slice(1), p = id && document.getElementById(id);
+    if (!p || projects.indexOf(p) < 0) return;
+    if (p.hidden) apply("all", true);
+    p.classList.add("in");
+    var d = p.querySelector("details.tech");
+    if (d) d.open = true;
+    p.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", openFromHash);
+  /* The same link clicked twice changes no hash, so listen for the click too. */
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href") === window.location.hash) openFromHash();
+  });
+  openFromHash();
+  /* Once fonts and pictures are in, line the project up again, unless the
+     reader has already started to scroll. */
+  var moved = false;
+  ["wheel", "touchstart", "keydown"].forEach(function (n) {
+    window.addEventListener(n, function () { moved = true; }, { passive: true, once: true });
+  });
+  window.addEventListener("load", function () { if (!moved) openFromHash(); });
+})();
+
+/* ---- silent clips (WCAG 2.2.2) ----
+   Marked data-autoplay with preload="none": nothing is downloaded until a
+   third of the clip is on screen. It then plays silently with a pause button and
+   stops off screen. With reduced motion it never starts by itself. Without
+   JavaScript the native controls stay. */
+(function () {
+  "use strict";
+  var vids = document.querySelectorAll("video[data-autoplay]");
   if (!vids.length) return;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   Array.prototype.forEach.call(vids, function (v) {
-    var holder = v.parentNode;
-    if (getComputedStyle(holder).position === "static") holder.style.position = "relative";
+    /* The button sits on the clip itself, never on the caption below it. */
+    var holder = document.createElement("span");
+    holder.className = "vhold";
+    v.parentNode.insertBefore(holder, v);
+    holder.appendChild(v);
+    v.removeAttribute("controls");
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "vbtn";
     var sync = function () {
-      btn.setAttribute("aria-pressed", String(v.paused));
-      btn.setAttribute("aria-label", v.paused ? "Play this clip" : "Pause this clip");
+      btn.classList.toggle("is-paused", v.paused);
+      btn.setAttribute("aria-label", v.paused ? T.play : T.pause);
     };
     btn.addEventListener("click", function () {
       if (v.paused) { delete v.dataset.userPaused; v.play().catch(function () {}); }
@@ -297,9 +343,12 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting) { if (!v.dataset.userPaused) v.play().catch(function () {}); }
+      if (e.isIntersecting) { if (!calm && !v.dataset.userPaused) v.play().catch(function () {}); }
       else if (!v.paused) { v.pause(); }
     });
-  }, { rootMargin: "150px 0px", threshold: 0.2 });
-  Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
+  }, { threshold: 0.35 });
+  /* After the load event, so the first screen never competes with a clip. */
+  var watch = function () { Array.prototype.forEach.call(vids, function (v) { io.observe(v); }); };
+  if (document.readyState === "complete") watch();
+  else window.addEventListener("load", watch);
 })();

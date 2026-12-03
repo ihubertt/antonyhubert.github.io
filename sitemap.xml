@@ -8,11 +8,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ihubertt.github.io/antonyhubert.github.io/projects.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://ihubertt.github.io/antonyhubert.github.io/de/projekte.html"/></url>
   <url><loc>https://ihubertt.github.io/antonyhubert.github.io/research.html</loc><priority>0.9</priority></url>
-  <url><loc>https://ihubertt.github.io/antonyhubert.github.io/expertise.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ihubertt.github.io/antonyhubert.github.io/expertise.html</loc><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ihubertt.github.io/antonyhubert.github.io/expertise.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ihubertt.github.io/antonyhubert.github.io/de/kenntnisse.html"/></url>
   <url><loc>https://ihubertt.github.io/antonyhubert.github.io/cv.html</loc><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ihubertt.github.io/antonyhubert.github.io/cv.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://ihubertt.github.io/antonyhubert.github.io/de/cv.html"/></url>
   <url><loc>https://ihubertt.github.io/antonyhubert.github.io/de/index.html</loc><priority>0.8</priority></url>
   <url><loc>https://ihubertt.github.io/antonyhubert.github.io/de/projekte.html</loc><priority>0.8</priority></url>
+  <url><loc>https://ihubertt.github.io/antonyhubert.github.io/de/kenntnisse.html</loc><priority>0.7</priority></url>
   <url><loc>https://ihubertt.github.io/antonyhubert.github.io/de/cv.html</loc><priority>0.7</priority></url>
 </urlset>
