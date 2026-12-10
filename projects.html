@@ -89,7 +89,7 @@
           <div><dt>Problem</dt><dd>The old plastic gas inlet could not clear the heavy metal spatter from the build area.</dd></div>
           <div><dt>My part</dt><dd>Specification, concept, CAD design, CFD comparison of variants, assembly and acceptance tests.</dd></div>
           <div><dt>Tools</dt><dd>CATIA V5, PTC Creo, ANSYS Fluent, metal 3D printing.</dd></div>
-          <div><dt>Result</dt><dd>4 m/s argon flow and below 200 ppm residual oxygen over full builds; in regular use after two months.</dd></div>
+          <div><dt>Result</dt><dd>Below 200 ppm residual oxygen over full builds; in regular use after two months.</dd></div>
           </dl>
         </div>
         <figure data-slot="SUM-GASFLOW">
@@ -107,7 +107,7 @@
       <div class="glance">
         <p class="role">Machine development <span class="dot">·</span> design, CFD, manufacture, integration, commissioning <span class="dot">·</span> 05/2023 &ndash; 03/2024</p>
         <p class="outcome">A metal, additively manufactured inlet nozzle system that sweeps spatter clear of the build plate, designed to sit alongside a heated platform that was to be fitted later. Designed, simulated, built and commissioned on the ALC2.</p>
-        <ul><li><span class="n">4 m/s</span><span class="l">argon flow sustained<br>across full builds</span></li><li><span class="n">&lt;200 ppm</span><span class="l">residual oxygen held<br>in the chamber</span></li><li><span class="n">CAD &rarr; built</span><span class="l">designed, simulated,<br>made and commissioned</span></li></ul>
+        <ul><li><span class="n">2 months</span><span class="l">to regular use<br>in the lab</span></li><li><span class="n">&lt;200 ppm</span><span class="l">residual oxygen held<br>in the chamber</span></li><li><span class="n">CAD &rarr; built</span><span class="l">designed, simulated,<br>made and commissioned</span></li></ul>
       </div>
 
       <p class="facts">
@@ -144,10 +144,10 @@
         <li><strong>Design.</strong> Developed inlet nozzle and diffuser geometry in <strong>CATIA V5 and PTC Creo</strong>, iterating nozzle arrangement, outlet cross-section and flow-straightening features to convert a concentrated inlet stream into an even, directed curtain across the full build area.</li>
         <li><strong>CFD analysis.</strong> Modelled the chamber flow in <strong>ANSYS Fluent</strong>, then read velocity contours and streamlines at the powder-bed plane to find and remove the recirculation zones and stagnation points where spatter settles instead of being carried out.</li>
         <li><strong>Iteration against simulation.</strong> Successive geometry variants through CFD, selected on evidence.</li>
-        <li><strong>Physical validation.</strong> Built printed prototypes of the selected geometry and ran smoke-flow tests on a rig before committing to the machine.</li>
+        <li><strong>Physical validation.</strong> Smoke-flow tests on the printed nozzles confirmed the directed gas curtain that CFD had predicted.</li>
         <li><strong>Material choice driven by the thermal case.</strong> Because platform heating was coming, I took the nozzles in <strong>metal rather than polymer</strong> and made them additively, so the geometry CFD had selected could be built as drawn and still tolerate a hot chamber. The constraint set the process, not the other way round.</li>
-        <li><strong>Manufacture.</strong> Produced the component on a <strong>TRUMPF TruPrint 1000</strong>, monitoring the build live (recoater pass, laser exposure and melt-pool behaviour) against the parameter set on the machine control screen.</li>
-        <li><strong>Integration and commissioning.</strong> Post-processed and integrated the assembly into the ALC2, and verified operation on live builds. Accepted with flow, smoke and leak tests. In regular use after two months, with argon at 4 m/s and below 200 ppm residual oxygen over full builds.</li>
+        <li><strong>Manufacture.</strong> My supervisor printed the component for me on a <strong>TRUMPF TruPrint 1000</strong>. I then removed all support structures and post-processed it myself.</li>
+        <li><strong>Integration and commissioning.</strong> Post-processed and integrated the assembly into the ALC2, and verified operation on live builds. Accepted with flow, smoke and leak tests. In regular use after two months, with below 200 ppm residual oxygen over full builds.</li>
       </ul>
 
       <figure data-slot="VID-F" class="wide">
@@ -173,10 +173,10 @@
               <tbody>
                 <tr><td data-label="Metric">Spatter management</td><td data-label="Result">Active evacuation of molten spatter away from the build platform, instead of redeposition onto the powder bed</td></tr>
                 <tr><td data-label="Metric">Flow field</td><td data-label="Result">Recirculation and stagnation zones at the powder-bed plane identified in CFD and designed out</td></tr>
-                <tr><td data-label="Metric">Process atmosphere</td><td data-label="Result">Stable argon flow at <strong>4 m/s</strong> with <strong>&lt; 200 ppm</strong> residual oxygen sustained across full builds</td></tr>
+                <tr><td data-label="Metric">Process atmosphere</td><td data-label="Result"><strong>&lt; 200 ppm</strong> residual oxygen sustained across full builds</td></tr>
                 <tr><td data-label="Metric">Design for a later upgrade</td><td data-label="Result">Metal, additively manufactured nozzles specified so the assembly would tolerate the build platform heating the laboratory planned to fit afterwards</td></tr>
-                <tr><td data-label="Metric">Manufacture</td><td data-label="Result">Component produced by PBF-LB/M and post-processed in-house, with the build monitored live against its parameter set</td></tr>
-                <tr><td data-label="Metric">Delivery</td><td data-label="Result">Designed, simulated, manufactured and integrated: complete component lifecycle on operating research hardware</td></tr>
+                <tr><td data-label="Metric">Manufacture</td><td data-label="Result">Printed by PBF-LB/M on a TRUMPF TruPrint 1000 with my supervisor; supports removed and post-processed by me</td></tr>
+                <tr><td data-label="Metric">Delivery</td><td data-label="Result">Designed, simulated, post-processed, integrated and smoke-tested by me on operating research hardware</td></tr>
                 <tr><td data-label="Metric">Use</td><td data-label="Result">In regular use after two months</td></tr>
               </tbody>
             </table>
@@ -232,7 +232,7 @@
       <div class="split stackfig">
         <div>
           <h3>Problem statement</h3>
-          <p>Over 40% of the energy lost in an electrical machine goes to eddy currents. The fix is lamination: thin, individually insulated steel sheets stacked so the current has no continuous path. FeSi6.5 is the ideal material for it, with up to 30% lower core losses than conventional silicon steel. It is also too brittle to roll, stamp or cast without cracking, so the industry designs motors around what the rolling mill can produce instead of what the magnetic circuit wants.</p>
+          <p>Eddy currents are a major source of energy loss in electrical machines. The fix is lamination: thin, individually insulated steel sheets stacked so the current has no continuous path. FeSi6.5 suits it well: its electrical resistivity is about eight times that of pure iron (82 vs 10 µΩ·cm), which lowers eddy-current losses. It is also too brittle to roll, stamp or cast without cracking, so the industry designs motors around what the rolling mill can produce instead of what the magnetic circuit wants.</p>
           <p>Printing removes that constraint and introduces a new one. As-built surfaces are rough (Sa ≈ 4.55 µm), and a rough layer needs a thicker insulating recoat. Thicker insulation means thicker laminations, which brings the eddy-current losses straight back.</p>
           <p><strong>The task:</strong> establish a PBF-LB/M route for FeSi6.5 that produces deliberately smooth, controlled layer topography, flat enough to carry an ultra-thin insulating layer, while holding full density, without cracking, and without losing dimensional accuracy in an alloy that punishes every one of those mistakes.</p>
         </div>
@@ -250,10 +250,10 @@
       <div class="inner">
 
       <h4>Phase 1: Establish the baseline build window</h4>
-      <p>A 4 × 4 matrix over <strong>laser power 200–350 W</strong> and <strong>scan speed 600–900 mm/s</strong>, at constant 80 µm hatch, 80 µm focus, 40 µm layers and 90° scan rotation. Sixteen 10 × 10 mm samples, argon at 4 m/s, <strong>&lt; 200 ppm residual oxygen</strong>. 150 W failed to melt, 400 W over-melted. Working point fixed at <strong>300 W / 800 mm/s ≈ 117 J/mm³</strong>, giving <strong>Sa 7.25 µm at 0.152% porosity</strong>.</p>
+      <p>A parameter study over laser power and scan speed, at constant 80 µm hatch, 80 µm beam diameter, 40 µm layers and 90° scan rotation, under argon with <strong>&lt; 200 ppm residual oxygen</strong>. Working point fixed at <strong>300 W / 800 mm/s ≈ 117 J/mm³</strong>, giving <strong>Sa 7.25 µm at 0.152% porosity</strong>.</p>
 
       <h4>Phase 2: Final-layer remelting</h4>
-      <p>One re-exposure of the top layer, sweeping <strong>300–400 W</strong> against <strong>spot diameter 80–200 µm</strong>. Two failure modes emerged, and separating them is what made the window achievable:</p>
+      <p>One re-exposure of the top layer at <strong>300–400 W</strong>, with <strong>160 µm and 300 µm beams</strong>. Two failure modes emerged, and separating them is what made the window achievable:</p>
       <ul>
         <li><strong>Molten-metal deposition at the part edges scales with power intensity</strong>. At 400 W / 160 µm the deposition reached 898 µm at 20.9 kW/mm²; at 300 W it fell to 545 µm at 15.7 kW/mm².</li>
         <li><strong>Remelting depth scales with areal energy intensity.</strong></li>
@@ -379,7 +379,7 @@
 
       <p class="facts">
           <strong>Where:</strong> Hochschule Aalen (Aalen University) &middot; <strong>Supervisor:</strong> Prof. Dr. Markus Merkel<br>
-          <strong>Presented</strong> January 2024 · together with Anusha Arulalan
+          <strong>Presented</strong> January 2024 
         </p>
 
       <div class="split stackfig">
@@ -423,7 +423,7 @@
       <div class="project-head">
         <span class="num">Project 04</span>
         <h2>What causes pores in printed cobalt-chrome</h2>
-        <p class="facts">Bachelor&rsquo;s thesis · Jeppiaar Institute of Technology, Chennai · 2021</p>
+        <p class="facts">Bachelor&rsquo;s thesis, team project · Jeppiaar Institute of Technology, Chennai · 2021</p>
       </div>
 
       <div class="brief">
@@ -449,7 +449,7 @@
 
       <div class="glance">
         <p class="role">Bachelor&rsquo;s thesis, team project <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> 02&ndash;05/2021</p>
-        <p class="outcome">With nine tests instead of 27, I found the setting that matters most for porosity and lowered it from 27.06% to 2.8%.</p>
+        <p class="outcome">With nine tests instead of 27, our team found the setting that matters most for porosity and lowered it from 27.06% to 2.8%.</p>
         <ul><li><span class="n">2.8%</span><span class="l">porosity at the best<br>parameter set</span></li><li><span class="n">10&times;</span><span class="l">spread across the array<br>2.8% to 27.06%</span></li><li><span class="n">9 of 27</span><span class="l">runs needed<br>Taguchi L9 design</span></li></ul>
       </div>
 
@@ -464,7 +464,7 @@
       <h3>Action</h3>
       <div class="inner">
       <ul>
-        <li><strong>I planned the tests.</strong> I chose a Taguchi L9 plan with three settings at three levels each: <strong>laser power (170 / 270 / 370 W)</strong>, <strong>scan speed (250 / 350 / 450 mm/s)</strong> and <strong>hatch spacing (0.15 / 0.25 / 0.35 mm)</strong>. That is nine tests instead of 27. The specimens were built by DMLS with these nine settings.</li>
+        <li><strong>I planned the tests.</strong> On my professor&rsquo;s advice we used a Taguchi L9 plan with three settings at three levels each: <strong>laser power (170 / 270 / 370 W)</strong>, <strong>scan speed (250 / 350 / 450 mm/s)</strong> and <strong>hatch spacing (0.15 / 0.25 / 0.35 mm)</strong>. That is nine tests instead of 27. The specimens were built by DMLS with these nine settings.</li>
         <li><strong>I ranked the settings.</strong> I used the signal-to-noise ratio (smaller is better), ANOVA and contour plots.</li>
       </ul>
       </div>
@@ -815,7 +815,7 @@
         <div class="btn-row">
           <a class="btn" href="mailto:antonyhubert03@gmail.com">Email</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/antony-hubert" rel="me">LinkedIn</a>
-          <a class="btn ghost" href="assets/Hubert_Antony_CV_2026.pdf?v=20">Download CV</a>
+          <a class="btn ghost" href="assets/Hubert_Antony_CV_2026.pdf?v=21">Download CV</a>
         </div>
       </div>
       <ul class="contact-list">
