@@ -234,6 +234,8 @@ article.project { scroll-margin-top: calc(var(--head-h, 59px) + var(--subnav-h, 
 }
 .hero .tagline em { color: var(--bloom); text-shadow: 0 0 56px color-mix(in oklab, var(--cyan) 46%, transparent); }
 .hero .role { margin: 0 0 .9rem; font-size: clamp(1.05rem, 1.7vw, 1.3rem); font-weight: 500; }
+/* the degree under the job title, so the title never reads as the degree name */
+.hero .degree { margin: -.45rem 0 1.1rem; max-width: 46ch; font-size: .95rem; line-height: 1.45; color: var(--text-dim); }
 /* contact details instead of buttons: the first screen says who he is and how to reach him */
 .hero-contact { list-style: none; margin: 1.3rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .55rem; }
 .hero-contact li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-size: .98rem; color: var(--text); }
