@@ -233,7 +233,20 @@ article.project { scroll-margin-top: calc(var(--head-h, 59px) + var(--subnav-h, 
   max-width: 25ch; margin: 0 0 1.1rem;
 }
 .hero .tagline em { color: var(--bloom); text-shadow: 0 0 56px color-mix(in oklab, var(--cyan) 46%, transparent); }
-.hero .role { margin: 0 0 1rem; }
+.hero .role { margin: 0 0 .9rem; font-size: clamp(1.05rem, 1.7vw, 1.3rem); font-weight: 500; }
+/* contact details instead of buttons: the first screen says who he is and how to reach him */
+.hero-contact { list-style: none; margin: 1.3rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .55rem; }
+.hero-contact li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; font-size: .98rem; color: var(--text); }
+.hero-contact .k { min-width: 5.5rem; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+.hero-contact a { overflow-wrap: anywhere; }
+
+/* two strengths side by side: additive manufacturing leads, design follows */
+.strength-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(1.6rem, 4vw, 4rem); }
+.strength h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: .3em; }
+.strength > p { font-size: .95rem; max-width: 52ch; }
+.strength ul { list-style: none; margin: 0; padding: 0; }
+.strength li { padding: .62rem 0; border-top: 1px solid var(--line); color: var(--text-mid); line-height: 1.5; }
+.strength li:last-child { border-bottom: 1px solid var(--line); }
 
 .status { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
 .status li { font-size: .98rem; color: var(--text-mid); }
@@ -512,7 +525,9 @@ figure img { border-radius: 8px; border: 1px solid var(--line); }
   .proof .proof-item { padding-top: 0; }
   .filament path:nth-child(3), .filament path:nth-child(5) { display: none; }
   .hero h1 { font-size: 2.75rem; }
-  .hero .role { margin-bottom: .8rem; }
+  .hero .role { margin-bottom: .7rem; }
+  .hero-contact { margin-top: 1rem; padding-top: .8rem; }
+  .hero-contact .k { min-width: 4.6rem; }
   .brief figure img { max-height: 205px; }
   .project { margin-bottom: 1.2rem; }
   .project-head { margin-bottom: .9rem; padding-bottom: .7rem; }
