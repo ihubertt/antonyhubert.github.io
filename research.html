@@ -108,8 +108,8 @@
         <div>
           <p class="lede">Electric motors lose energy to eddy currents. The standard fix is lamination: stack thin, individually insulated steel sheets so the current has no continuous path to flow along.</p>
           <p>FeSi6.5 suits that job well: its electrical resistivity is about <strong>eight times that of pure iron</strong> (82 vs 10 µΩ·cm), which lowers eddy-current losses. It is also so brittle that it cracks in a rolling mill, which makes sheet production very difficult. Motors are therefore designed around the sheet that the mill can produce.</p>
-          <p>3D printing never asks the material to survive being bent or stamped, so it removes that barrier, but it introduces a new one. Printed surfaces are rough, and a rough layer needs a thicker insulating coat, which makes the laminations thicker, which brings the eddy-current losses straight back.</p>
-          <p><strong>What this paper shows:</strong> remelting the top layer with a widened laser beam, in the gentle heat-conduction regime, makes it <strong>38% smoother</strong> in a single pass. Repeating the pass during the build brings the surface down to <strong>Sa 1.77 µm</strong>, the precision needed for thin insulating layers. Remelting does not change how the brittle alloy cracks, and it only slightly modifies its grain structure.</p>
+          <p>3D printing needs no rolling or stamping, so the brittleness stops mattering. Printed surfaces are rough, though, and a rough layer needs a thicker insulating coat, which makes the laminations thicker, which brings the eddy-current losses straight back.</p>
+          <p>Remelting the top layer with a widened laser beam, in the gentle heat-conduction regime, makes it <strong>38% smoother</strong> in a single pass. Repeating the pass during the build brings the surface down to <strong>Sa 1.77 µm</strong>, the precision needed for thin insulating layers. Remelting does not change how the brittle alloy cracks, and it only slightly modifies its grain structure.</p>
         </div>
         <figure data-slot="VID-E" class="wide">
           <video controls preload="none" width="1280" height="720" poster="assets/img/vid-e-cycle.jpg?v=20">
@@ -131,7 +131,7 @@
       <h2>The machine the work ran on</h2>
       <div class="split stackfig">
         <div>
-          <p class="lede">Everything in the paper was produced on the <strong>ALC2</strong>, a self-built PBF-LB/M research system at the LaserApplication Center. A research machine is not a product machine: the optical train, the gas path and the monitoring are all open to be changed, which is the reason a study like this one is possible at all.</p>
+          <p class="lede">Everything in the paper was produced on the <strong>ALC2</strong>, a self-built PBF-LB/M research system at the LaserApplication Center. On a research machine the team can change the optical train and the gas path, which a study like this needs.</p>
           <p>The animation above is a section through this system. The photograph below is the system itself, with three of its parts in one frame: the PYRO-LPBF scanner head on top, the build chamber with its gas inlet and extraction lines, and the hema ICAM melt-pool camera on an articulated arm at the right. The camera is mounted off-axis, which is why it sees the pool at an angle rather than down the beam.</p>
           <p>The gas circulation feeding that chamber is <a href="projects.html#gasflow">my own design work</a>. It went into regular use after two months.</p>
         </div>
@@ -147,7 +147,7 @@
       <div class="table-wrap">
         <table class="stack">
           <tbody>
-            <tr><td data-label="Driver">The EU ends new combustion-engine sales in <strong>2035</strong></td><td data-label="Consequence">Every replacement drivetrain needs a soft magnetic core</td></tr>
+            <tr><td data-label="Driver">EU CO₂ rules push new cars towards <strong>electric drives</strong></td><td data-label="Consequence">Electric motors need soft magnetic cores</td></tr>
             <tr><td data-label="Driver"><strong>FeSi6.5 has about 8&times; the electrical resistivity</strong> of pure iron (82 vs 10 &micro;&Omega;&middot;cm)</td><td data-label="Consequence">But rolling and stamping crack it, which is why it is rarely used</td></tr>
           </tbody>
         </table>
@@ -192,7 +192,7 @@
           <p>FeSi6.5 shows sporadic cracks in the layer surface, and remelting neither adds to them nor removes them; they are what limits the achievable surface quality. Remelting every layer also rounds the part edges and builds up material at the contour. Remelting every fifth layer gives almost the same surface with less loss of accuracy, which makes it the practical setting.</p>
 
           <h3>4. Two effects that look like one, separated</h3>
-          <p>Molten metal building up at the part edges scales with <strong>power intensity</strong>. How deep the remelt reaches scales with <strong>areal energy intensity</strong>. Treating them as two separate levers is what made a stable processing window achievable. A single volumetric energy density figure blends them together and cannot resolve the trade-off.</p>
+          <p>Molten metal building up at the part edges scales with <strong>power intensity</strong>. How deep the remelt reaches scales with <strong>areal energy intensity</strong>. Controlling them separately gave a stable processing window. A single volumetric energy density value mixes the two.</p>
         </div>
       </div>
     </section>
@@ -207,21 +207,19 @@
                 <tr><td data-label="Sector">Transformers &amp; inductors</td><td data-label="Application">High-silicon-iron cores in geometries unavailable to conventional lamination</td></tr>
                 <tr><td data-label="Sector">Electrical machine development</td><td data-label="Application">Fast iteration of magnetic-circuit geometry with no lamination tooling</td></tr>
                 <tr><td data-label="Sector">Metal AM process engineering</td><td data-label="Application">Heat-conduction cyclic remelting transfers to any alloy where layer topography, surface finish or internal interface quality is the governing requirement</td></tr>
-                <tr><td data-label="Sector">Brittle-alloy processing generally</td><td data-label="Application">A scalable AM route for materials that cannot survive conventional forming</td></tr>
               </tbody>
             </table>
           </div></div>
         <div><figure data-slot="FIG-09">
             <img loading="lazy" decoding="async" src="assets/img/fig-09.webp" alt="Schematic of alternating magnetic and insulating layers forming a laminated core with minimal layer thickness" width="2400" height="1280">
-            <figcaption>Flat surfaces enable thinner insulating layers, which cut eddy-current losses. FeSi6.5 cannot be rolled into sheet, and additive lamination reaches what stacking cannot.<span class="refs"><a href="https://doi.org/10.1016/j.procir.2020.09.047" target="_blank" rel="noopener" title="Procedia CIRP (2020), DOI 10.1016/j.procir.2020.09.047">[13]</a><a href="https://link.springer.com/chapter/10.1007/978-981-10-1082-8_16" target="_blank" rel="noopener" title="Springer chapter, DOI 10.1007/978-981-10-1082-8_16">[14]</a></span></figcaption>
+            <figcaption>Flat surfaces enable thinner insulating layers, which cut eddy-current losses. FeSi6.5 cannot be rolled into sheet, so printing is one way to make thin layers from it.<span class="refs"><a href="https://doi.org/10.1016/j.procir.2020.09.047" target="_blank" rel="noopener" title="Procedia CIRP (2020), DOI 10.1016/j.procir.2020.09.047">[13]</a><a href="https://link.springer.com/chapter/10.1007/978-981-10-1082-8_16" target="_blank" rel="noopener" title="Springer chapter, DOI 10.1007/978-981-10-1082-8_16">[14]</a></span></figcaption>
           </figure></div>
       </div>
-      <p>I have also printed components with more than 50 layers in other university projects.</p>
     </section>
 
     <section class="section reveal">
       <h2>What comes next</h2>
-      <p>Integrate multi-material lamination with insulating phases &middot; implement real-time melt-pool monitoring with adaptive laser control &middot; conduct direct magnetic property testing (permeability, coercivity, core loss) &middot; extend the approach to Fe-Co and Fe-Ni soft magnetic alloys &middot; investigate post-build heat treatment for stress relief and enhanced magnetic softness.</p>
+      <p>Integrate multi-material lamination with insulating phases &middot; conduct direct magnetic property testing (permeability, coercivity, core loss) &middot; extend the approach to Fe-Co and Fe-Ni soft magnetic alloys &middot; investigate post-build heat treatment for stress relief and enhanced magnetic softness.</p>
 
       <figure data-slot="FIG-19" class="wide">
         <img loading="lazy" decoding="async" src="assets/img/fig-19.webp" alt="SmartPro programme diagram: machine learning, additive manufacturing and circular economy feeding energy conversion, energy storage and lightweight construction" width="1900" height="1226">
@@ -250,7 +248,7 @@
       <ul class="contact-list">
         <li><span class="k">Email</span><span class="v"><a href="mailto:antonyhubert03@gmail.com">antonyhubert03@gmail.com</a></span></li>
         <li><span class="k">Location</span><span class="v">73430 Aalen, open to relocation anywhere in Germany</span></li>
-        <li><span class="k">Work permit</span><span class="v">Work permit &sect; 20 AufenthG, full-time work allowed. EU Blue Card with contract, no cost to the employer.</span></li>
+        <li><span class="k">Work permit</span><span class="v">Residence permit &sect;&nbsp;20 AufenthG allowing employment; with a contract I switch to the EU Blue Card or &sect;&nbsp;18b, at no cost to the employer.</span></li>
         <li><span class="k">Languages</span><span class="v">English C1 · German B1 · Tamil native</span></li>
       </ul>
     </div>

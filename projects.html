@@ -107,7 +107,7 @@
       <div class="glance">
         <p class="role">Machine development <span class="dot">·</span> design, CFD, manufacture, integration, commissioning <span class="dot">·</span> 05/2023 &ndash; 03/2024</p>
         <p class="outcome">A metal, additively manufactured inlet nozzle system that sweeps spatter clear of the build plate, designed to sit alongside a heated platform that was to be fitted later. Designed, simulated, built and commissioned on the ALC2.</p>
-        <ul><li><span class="n">2 months</span><span class="l">to regular use<br>in the lab</span></li><li><span class="n">&lt;200 ppm</span><span class="l">residual oxygen held<br>in the chamber</span></li><li><span class="n">CAD &rarr; built</span><span class="l">designed, simulated,<br>made and commissioned</span></li></ul>
+        <ul><li><span class="n">2 months</span><span class="l">to regular use<br>in the lab</span></li><li><span class="n">&lt;200 ppm</span><span class="l">residual oxygen held<br>in the chamber</span></li><li><span class="n">CAD &rarr; in use</span><span class="l">designed, simulated,<br>post-processed and commissioned</span></li></ul>
       </div>
 
       <p class="facts">
@@ -119,7 +119,7 @@
         <div>
           <h3>Problem statement</h3>
           <p>In PBF-LB/M the laser vaporises metal, ejecting spatter and condensate into the build chamber. Whatever is not swept away lands back on the powder bed and is fused into the next layer as a defect, while airborne particulate attenuates and scatters the incoming beam.</p>
-          <p>On the ALC2, the self-built machine carrying the FeSi6.5 work, inconsistent inlet flow meant part quality depended partly on <em>where on the plate the sample sat</em>. That is fatal to a study which has to attribute every difference to the parameter under test.</p>
+          <p>On the ALC2, the self-built machine carrying the FeSi6.5 work, inconsistent inlet flow meant part quality depended partly on <em>where on the plate the sample sat</em>. A study that compares parameters cannot work with that.</p>
           <p>There was a second condition on the design. The laboratory intended to add <strong>build platform heating</strong> to the ALC2 for later experiments, to reduce the thermal gradients that make a crack-sensitive alloy like FeSi6.5 difficult. Whatever I put into that chamber had to survive sitting next to it.</p>
           <p><strong>The task:</strong> design a gas system that sweeps molten spatter clear of the plate instead of letting it settle back, and build it so that a heated platform fitted afterwards would not force a redesign.</p>
         </div>
@@ -145,7 +145,7 @@
         <li><strong>CFD analysis.</strong> Modelled the chamber flow in <strong>ANSYS Fluent</strong>, then read velocity contours and streamlines at the powder-bed plane to find and remove the recirculation zones and stagnation points where spatter settles instead of being carried out.</li>
         <li><strong>Iteration against simulation.</strong> Successive geometry variants through CFD, selected on evidence.</li>
         <li><strong>Physical validation.</strong> Smoke-flow tests on the printed nozzles confirmed the directed gas curtain that CFD had predicted.</li>
-        <li><strong>Material choice driven by the thermal case.</strong> Because platform heating was coming, I took the nozzles in <strong>metal rather than polymer</strong> and made them additively, so the geometry CFD had selected could be built as drawn and still tolerate a hot chamber. The constraint set the process, not the other way round.</li>
+        <li><strong>Material choice.</strong> Because platform heating was planned, I chose <strong>metal instead of polymer</strong> for the nozzles, with my supervisors&rsquo; advice, and designed them for printing so the CFD geometry could be built as drawn.</li>
         <li><strong>Manufacture.</strong> My supervisor printed the component for me on a <strong>TRUMPF TruPrint 1000</strong>. I then removed all support structures and post-processed it myself.</li>
         <li><strong>Integration and commissioning.</strong> Post-processed and integrated the assembly into the ALC2, and verified operation on live builds. Accepted with flow, smoke and leak tests. In regular use after two months, with below 200 ppm residual oxygen over full builds.</li>
       </ul>
@@ -175,7 +175,7 @@
                 <tr><td data-label="Metric">Flow field</td><td data-label="Result">Recirculation and stagnation zones at the powder-bed plane identified in CFD and designed out</td></tr>
                 <tr><td data-label="Metric">Process atmosphere</td><td data-label="Result"><strong>&lt; 200 ppm</strong> residual oxygen sustained across full builds</td></tr>
                 <tr><td data-label="Metric">Design for a later upgrade</td><td data-label="Result">Metal, additively manufactured nozzles specified so the assembly would tolerate the build platform heating the laboratory planned to fit afterwards</td></tr>
-                <tr><td data-label="Metric">Manufacture</td><td data-label="Result">Printed by PBF-LB/M on a TRUMPF TruPrint 1000 with my supervisor; supports removed and post-processed by me</td></tr>
+                <tr><td data-label="Metric">Manufacture</td><td data-label="Result">Printed by my supervisor by PBF-LB/M on a TRUMPF TruPrint 1000; supports removed and post-processed by me</td></tr>
                 <tr><td data-label="Metric">Delivery</td><td data-label="Result">Designed, simulated, post-processed, integrated and smoke-tested by me on operating research hardware</td></tr>
                 <tr><td data-label="Metric">Use</td><td data-label="Result">In regular use after two months</td></tr>
               </tbody>
@@ -197,7 +197,7 @@
       <div class="brief">
         <div>
           <dl>
-          <div><dt>Problem</dt><dd>FeSi6.5 is a good material for electric motors, but it is too brittle to roll into sheet, and printed layers are rough.</dd></div>
+          <div><dt>Problem</dt><dd>FeSi6.5 suits electric motor cores. It is too brittle to roll into sheet, and printed layers come out rough.</dd></div>
           <div><dt>My part</dt><dd>I planned the tests, prepared all samples myself and evaluated porosity, microstructure and roughness.</dd></div>
           <div><dt>Tools</dt><dd>ALC2 metal 3D printer, Zeiss Axio Imager, KEYENCE VR-3100, MarSurf M400.</dd></div>
           <div><dt>Result</dt><dd>One extra laser pass makes the surface 38&nbsp;% smoother (Sa 4.55 to 2.81 µm).</dd></div>
@@ -234,7 +234,7 @@
           <h3>Problem statement</h3>
           <p>Eddy currents are a major source of energy loss in electrical machines. The fix is lamination: thin, individually insulated steel sheets stacked so the current has no continuous path. FeSi6.5 suits it well: its electrical resistivity is about eight times that of pure iron (82 vs 10 µΩ·cm), which lowers eddy-current losses. It is also too brittle to roll, stamp or cast without cracking, so the industry designs motors around what the rolling mill can produce instead of what the magnetic circuit wants.</p>
           <p>Printing removes that constraint and introduces a new one. As-built surfaces are rough (Sa ≈ 4.55 µm), and a rough layer needs a thicker insulating recoat. Thicker insulation means thicker laminations, which brings the eddy-current losses straight back.</p>
-          <p><strong>The task:</strong> establish a PBF-LB/M route for FeSi6.5 that produces deliberately smooth, controlled layer topography, flat enough to carry an ultra-thin insulating layer, while holding full density, without cracking, and without losing dimensional accuracy in an alloy that punishes every one of those mistakes.</p>
+          <p><strong>The task:</strong> establish a PBF-LB/M route for FeSi6.5 that produces deliberately smooth, controlled layer topography, flat enough to carry an ultra-thin insulating layer, while holding full density, without cracking, and without losing dimensional accuracy.</p>
         </div>
         <div>
           <figure data-slot="VID-B" class="wide">
@@ -253,7 +253,7 @@
       <p>A parameter study over laser power and scan speed, at constant 80 µm hatch, 80 µm beam diameter, 40 µm layers and 90° scan rotation, under argon with <strong>&lt; 200 ppm residual oxygen</strong>. Working point fixed at <strong>300 W / 800 mm/s ≈ 117 J/mm³</strong>, giving <strong>Sa 7.25 µm at 0.152% porosity</strong>.</p>
 
       <h4>Phase 2: Final-layer remelting</h4>
-      <p>One re-exposure of the top layer at <strong>300–400 W</strong>, with <strong>160 µm and 300 µm beams</strong>. Two failure modes emerged, and separating them is what made the window achievable:</p>
+      <p>One re-exposure of the top layer at <strong>300–400 W</strong>, with <strong>160 µm and 300 µm beams</strong>. The tests showed two separate failure modes:</p>
       <ul>
         <li><strong>Molten-metal deposition at the part edges scales with power intensity</strong>. At 400 W / 160 µm the deposition reached 898 µm at 20.9 kW/mm²; at 300 W it fell to 545 µm at 15.7 kW/mm².</li>
         <li><strong>Remelting depth scales with areal energy intensity.</strong></li>
@@ -328,8 +328,8 @@
       </div>
 
       <div class="note">
-        <span class="label">The finding that matters</span>
-        <p>The lever is the beam, not the power. Defocusing from an 80 µm to a 300 µm beam cut the average intensity from 59 to 4.5 kW/mm² and moved remelting from deep-penetration to heat-conduction melting. In that regime the scan tracks flow together into a closed surface while the remelt reaches only one to two layers deep. Remelting every fifth layer keeps almost all of the gain and limits the edge rounding that every-layer remelting causes.</p>
+        <span class="label">Main finding</span>
+        <p>Defocusing from an 80 µm to a 300 µm beam cut the average intensity from 59 to 4.5 kW/mm² and moved remelting from deep-penetration to heat-conduction melting. In that regime the scan tracks flow together into a closed surface while the remelt reaches only one to two layers deep. Remelting every fifth layer keeps almost all of the gain and limits the edge rounding that every-layer remelting causes.</p>
       </div>
 
       <div class="pub">
@@ -373,7 +373,7 @@
 
       <div class="glance">
         <p class="role">Project work during the Master&rsquo;s <span class="dot">·</span> I planned the test matrix, prepared the specimens and evaluated the data <span class="dot">·</span> winter semester 2023/24</p>
-        <p class="outcome">How heat treatment changes the thermal expansion of printed AlSi10Mg: the number an aerospace mechanism needs before its clearances can be set.</p>
+        <p class="outcome">How heat treatment changes the thermal expansion of printed AlSi10Mg. Designers need this value to set clearances.</p>
         <ul><li><span class="n">30</span><span class="l">specimen geometry matrix<br>5 to 50 mm, three diameters</span></li><li><span class="n">300 °C</span><span class="l">heat treatment,<br>four hours</span></li><li><span class="n">400 °C</span><span class="l">expansion measured to,<br>dilatometry and TMA</span></li></ul>
       </div>
 
@@ -385,7 +385,7 @@
       <div class="split stackfig">
         <div>
           <h3>Problem statement</h3>
-          <p>Think about a hinge on a satellite's solar array. It unfolds once, in orbit, and it has to work first time. On the way round it swings between roughly &minus;150&nbsp;&deg;C and +150&nbsp;&deg;C, so every part of it grows and shrinks on every orbit. If you do not know precisely how much the material moves, you cannot set the clearances, and the mechanism either jams or rattles.</p>
+          <p>A solar-array hinge on a satellite swings between roughly &minus;150&nbsp;&deg;C and +150&nbsp;&deg;C on every orbit, so every part of it grows and shrinks each time round. If you do not know precisely how much the material moves, you cannot set the clearances, and the mechanism either jams or rattles.</p>
           <p>AlSi10Mg is the aluminium alloy most 3D-printed aerospace parts are made from: light, strong, good thermal conductivity. But printing leaves it in a stressed, fine-grained state quite unlike cast aluminium, and heat treatment changes that structure again.</p>
           <p><strong>The question:</strong> how does heat treatment change the way printed AlSi10Mg expands when it gets hot?</p>
         </div>
@@ -401,7 +401,7 @@
       <div class="inner">
       <ul>
         <li><strong>Specimen matrix.</strong> Cylinders spanning lengths of 5 to 50&nbsp;mm at diameters of 5, 7.5 and 10&nbsp;mm, so that any geometry dependence in the result would show up rather than hide.</li>
-        <li><strong>Printing.</strong> We printed the specimens on an <strong>SLM Solutions SLM 280HL</strong> (280 &times; 280 &times; 350&nbsp;mm&sup3;, twin laser) with the help of the machine supervisor, using an established AlSi10Mg parameter set at 60&nbsp;&micro;m layers, rated to 99.4% minimum relative density. CAD in CATIA V5, build preparation in Materialise Magics.</li>
+        <li><strong>Printing.</strong> We printed the specimens on an <strong>SLM Solutions SLM 280HL</strong> (280 &times; 280 &times; 350&nbsp;mm&sup3;, twin laser) with the help of the machine supervisor, using an established AlSi10Mg parameter set at 60&nbsp;&micro;m layers. CAD in CATIA V5, build preparation in Materialise Magics.</li>
         <li><strong>Heat treatment.</strong> Half the set: heat treatment by the supervisors, 4 hours at 300&nbsp;&deg;C, then gradual cooling. The other half kept as-built as the control.</li>
         <li><strong>Measurement.</strong> Thermal expansion measured to 400&nbsp;&deg;C at 5&nbsp;K/min on a <strong>NETZSCH DIL 402 Supreme</strong> dilatometer, resolving length change to 0.1&nbsp;nm, and cross-checked on a <strong>METTLER TOLEDO TMA/SDTA 2+</strong>.</li>
       </ul>
@@ -414,7 +414,7 @@
 
       <h3>What it showed</h3>
       <p>As-built AlSi10Mg does not expand steadily. Its expansion coefficient climbs to a marked peak around 230&nbsp;&deg;C, which is the printed microstructure relieving itself as it warms. After four hours at 300&nbsp;&deg;C that peak largely flattens and the material behaves predictably across the whole range.</p>
-      <p>For a designer this is the practical point: <strong>an as-built printed part and a heat-treated one are not the same material thermally</strong>, and clearances calculated from handbook aluminium data will be wrong for both. Measure the condition you intend to fly.</p>
+      <p>For a designer this is the practical point: <strong>an as-built printed part and a heat-treated one are not the same material thermally</strong>, and clearances calculated from handbook aluminium data will be wrong for both.</p>
         </div>
       </details>
     </article>
@@ -430,7 +430,7 @@
         <div>
           <dl>
           <div><dt>Problem</dt><dd>Pores in a laser-printed implant can start cracks. Which printer setting causes them?</dd></div>
-          <div><dt>My part</dt><dd>I planned nine tests instead of 27, evaluated the data and ranked the settings with S/N ratio and ANOVA.</dd></div>
+          <div><dt>My part</dt><dd>I ranked the settings with S/N ratio and ANOVA.</dd></div>
           <div><dt>Tools</dt><dd>Taguchi L9 plan, S/N ratio, ANOVA.</dd></div>
           <div><dt>Result</dt><dd>Porosity lowered from 27.06&nbsp;% to 2.8&nbsp;%. Scan speed had the largest effect.</dd></div>
           </dl>
@@ -455,16 +455,16 @@
 
       <div class="inner">
           <h3>Situation</h3>
-          <p>Co-Cr is a standard alloy for load-bearing implants (hip and knee joints, dental bridgework, stents) because it is biocompatible, corrosion-resistant and hard. Producing it by DMLS unlocks patient-specific geometry.</p>
-          <p>But porosity in an implant is not cosmetic: pores are fatigue crack initiation sites in a component required to survive millions of load cycles inside a human body, and Co-Cr already has low ductility.</p>
+          <p>Co-Cr is a standard alloy for load-bearing implants (hip and knee joints, dental bridgework, stents) because it is biocompatible, corrosion-resistant and hard. DMLS can print patient-specific shapes.</p>
+          <p>Pores in an implant can start fatigue cracks in a component required to survive millions of load cycles inside a human body, and Co-Cr already has low ductility.</p>
           <h3>Task</h3>
-          <p>My task was to find out which printer settings control porosity in cobalt-chrome, to rank them by influence and to find the range with the fewest pores. Machine time and powder were limited, so a full test plan with 27 runs was not possible.</p>
+          <p>Our team&rsquo;s task was to find out which printer settings control porosity in cobalt-chrome, to rank them by influence and to find the range with the fewest pores. Machine time and powder were limited, so a full test plan with 27 runs was not possible.</p>
         </div>
 
       <h3>Action</h3>
       <div class="inner">
       <ul>
-        <li><strong>I planned the tests.</strong> On my professor&rsquo;s advice we used a Taguchi L9 plan with three settings at three levels each: <strong>laser power (170 / 270 / 370 W)</strong>, <strong>scan speed (250 / 350 / 450 mm/s)</strong> and <strong>hatch spacing (0.15 / 0.25 / 0.35 mm)</strong>. That is nine tests instead of 27. The specimens were built by DMLS with these nine settings.</li>
+        <li><strong>Test plan.</strong> On my professor&rsquo;s advice our team used a Taguchi L9 plan with three settings at three levels each: <strong>laser power (170 / 270 / 370 W)</strong>, <strong>scan speed (250 / 350 / 450 mm/s)</strong> and <strong>hatch spacing (0.15 / 0.25 / 0.35 mm)</strong>. That is nine tests instead of 27. The specimens were built by DMLS with these nine settings.</li>
         <li><strong>I ranked the settings.</strong> I used the signal-to-noise ratio (smaller is better), ANOVA and contour plots.</li>
       </ul>
       </div>
@@ -542,7 +542,6 @@
         <div>
           <figure data-slot="FIG-16">
             <img loading="lazy" decoding="async" src="assets/img/fig-16.webp" alt="Old camera arm, the mount being printed, and the finished mount" width="1800" height="653">
-            <figcaption>From a borrowed articulated arm to a printed bracket made for the job.</figcaption>
           </figure>
         </div>
       </div>
@@ -585,7 +584,7 @@
 
       <div class="glance">
         <p class="role">Machine design and build, mostly my own work with support from my supervisors <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> 2019 to 2020</p>
-        <p class="outcome">A 3D printer built from a blank sheet of paper to extrude fine sugarcane bagasse powder bound with an adhesive. The output is biodegradable, the feedstock is agricultural waste, and the machine to do it did not exist to be bought.</p>
+        <p class="outcome">A 3D printer built from a blank sheet of paper to extrude fine sugarcane bagasse powder bound with an adhesive. The output is biodegradable and the feedstock is agricultural waste. No printer on the market could print it.</p>
         <ul><li><span class="n">9</span><span class="l">part types, 25 pieces<br>in the bill of materials</span></li><li><span class="n">1:1</span><span class="l">every part drawn full size,<br>all sizes in mm</span></li><li><span class="n">2020</span><span class="l">built, commissioned<br>and printing bagasse</span></li></ul>
       </div>
 
@@ -597,23 +596,22 @@
 
       <div class="inner">
           <h3>Situation</h3>
-          <p>Additive manufacturing is sold as the sustainable way to make things, and nearly all of that argument is about the shape of the part. Less swarf, lighter structures, no tooling. It says far less about what the part is made of.</p>
           <p>Bagasse is the fibre left over once sugarcane has been crushed for its juice, and a mill produces it by the tonne as a by-product. It is already pressed into moulded tableware, so the material is known to behave. Printing with it is a different question, and there is no printer on a shelf that will do it.</p>
           <figure data-slot="PHOTO-DELTA-BAGASSE" class="capped-narrow at-start">
             <img loading="lazy" decoding="async" src="assets/img/delta-bagasse.webp" alt="Glass dish with fine white bagasse powder" width="397" height="292">
             <figcaption>The material: treated sugarcane bagasse as a fine powder. Bound with an adhesive, it is what the printer extrudes.</figcaption>
           </figure>
           <h3>Task</h3>
-          <p>Build a working 3D printer that lays down a biodegradable material made from agricultural waste. Build it from first principles rather than modifying a kit, so that every constraint in the machine is one I chose and can account for.</p>
+          <p>Build a working 3D printer that lays down a biodegradable material made from agricultural waste. Build it from first principles rather than modifying a kit.</p>
         </div>
 
       <h3>Action</h3>
       <div class="inner">
         <ul>
-          <li><strong>Material first, machine second.</strong> Bagasse powder bound with an adhesive is a paste, not a filament. That single fact ruled out every standard hot end and fixed the extruder requirement before a line was drawn.</li>
-          <li><strong>Delta kinematics, chosen for what it carries.</strong> Three vertical towers, six light arms, one small effector holding the extruder. The bed does not move, so the printed part is never shaken. A cartesian machine of the same build volume shuttles the bed and the growing part back and forth on every layer, which a wet composite bead will not survive.</li>
+          <li><strong>Extruder.</strong> Bagasse powder with an adhesive is a paste, so a standard filament hot end could not print it. I fixed the paste-extruder requirement before drawing anything else.</li>
+          <li><strong>Delta kinematics.</strong> Three vertical towers, six light arms, one small effector holding the extruder. The bed does not move, so the printed part is never shaken. A cartesian machine of the same build volume shuttles the bed and the growing part back and forth on every layer, which a wet composite bead will not survive.</li>
           <li><strong>The whole drawing set by hand.</strong> An exploded assembly with a nine-part bill of materials, then dimensioned part drawings at 1:1 with every size in millimetres. Nothing was cut or ordered before it was drawn.</li>
-          <li><strong>Repetition designed in on purpose.</strong> Of the nine part types, five repeat: three base rectangles, three slider supports, three rod sliders, six extruder bars and six rods. Twenty-five pieces from nine shapes. Get one right and you have it six times, off one setup and one offcut pattern.</li>
+          <li><strong>Repetition designed in on purpose.</strong> Of the nine part types, five repeat: three base rectangles, three slider supports, three rod sliders, six extruder bars and six rods. Twenty-five pieces from nine shapes.</li>
           <li><strong>Built, then tuned on the material.</strong> Parts made and sourced, frame assembled, motion squared up. A bound powder is far less forgiving than filament: too wet and the bead slumps, too dry and it tears, so the commissioning was as much about the mix as about the machine.</li>
         </ul>
       </div>
@@ -624,7 +622,7 @@
       </figure>
 
       <h3>Result</h3>
-      <p>The printer was finished, commissioned and printing. The photograph is a first layer of bagasse composite going down as a closed outline that holds its own shape. Twenty-five pieces built from nine drawn shapes, with the three-fold symmetry of the delta doing most of the work of holding the part count down.</p>
+      <p>The printer was finished, commissioned and printing. The photograph is a first layer of bagasse composite going down as a closed outline that holds its own shape. Twenty-five pieces built from nine drawn shapes.</p>
 
       <div class="note">
         <span class="label">Capabilities demonstrated</span>
@@ -664,7 +662,7 @@
 
       <div class="glance">
         <p class="role">Design, analysis and fabrication <span class="dot">·</span> Jeppiaar Institute of Technology, Chennai <span class="dot">·</span> February to August 2019</p>
-        <p class="outcome">A utility bicycle I took from a pencil layout through CAD and structural analysis to a welded frame, then entered and ridden at a student design competition. The rulebook set the brief, so the design was constrained from the first line drawn.</p>
+        <p class="outcome">A utility bicycle I took from a pencil layout through CAD and structural analysis to a welded frame, then entered and ridden at a student design competition. The competition rulebook set the constraints.</p>
         <ul><li><span class="n">2019</span><span class="l">SAEINDIA Southern Section<br>Bicycle Design Competition</span></li><li><span class="n">6</span><span class="l">months, pencil layout<br>to the competition</span></li><li><span class="n">28</span><span class="l">entry number,<br>Kongu Engineering College</span></li></ul>
       </div>
 
@@ -685,9 +683,9 @@
       <h3>Action</h3>
       <div class="inner">
         <ul>
-          <li><strong>Layout in pencil first.</strong> I fixed the wheel positions, the main beam and the riding position by hand on 8 February, with the governing span marked at 46 cm. Changing geometry on paper costs a rubber. Changing it after the frame is welded costs a frame.</li>
-          <li><strong>Frame modelled in CATIA V5.</strong> I built it as a sketch-driven solid rather than a dumb body, so that moving one dimension carries everything downstream of it instead of breaking the model.</li>
-          <li><strong>Structural analysis, then redesign.</strong> I ran the analysis on the frame and reworked the design on what it returned rather than on what looked right. The second version is the one that matters; the first layout is an assumption until something tests it.</li>
+          <li><strong>Layout in pencil first.</strong> I fixed the wheel positions, the main beam and the riding position by hand on 8 February, with the governing span marked at 46 cm.</li>
+          <li><strong>Frame modelled in CATIA V5.</strong> I built it as a parametric, sketch-driven solid, so one changed dimension updates the rest of the model.</li>
+          <li><strong>Structural analysis, then redesign.</strong> I ran the structural analysis on the frame and revised the design on the result.</li>
           <li><strong>Fabrication and entry.</strong> Tube cut, fitted and welded, then wheels, drivetrain, brakes and controls fitted and set up, built as a team with the workshop in-charges, supervised by the head of the mechanical engineering department. Taken to Kongu Engineering College on 2 August 2019 and run as entry number 28.</li>
         </ul>
       </div>
@@ -702,11 +700,11 @@
       </figure>
 
       <h3>Result</h3>
-      <p>The bicycle was finished, entered and ridden at the competition. It did not place. What it gave me was the whole loop in one piece of work: a line I drew in February had to survive my own analysis, then survive being welded, then survive a judge sitting on it in August.</p>
+      <p>The bicycle was finished, entered and ridden at the competition. It did not place. The project took one design of mine from a pencil layout through analysis and welding to an inspected, ridden bicycle.</p>
 
       <div class="note">
         <span class="label">Capabilities demonstrated</span>
-        <p>Concept layout, parametric solid modelling in CATIA V5, structural analysis, and a design revision driven by the analysis rather than filed alongside it. The frame that went to the welder was the second version, and it passed scrutineering first time.</p>
+        <p>Concept layout, parametric solid modelling in CATIA V5, structural analysis, and a design revision based on the analysis. The frame that went to the welder was the second version, and it passed scrutineering first time.</p>
       </div>
         </div>
       </details>
@@ -772,7 +770,7 @@
 
       <h3>Action</h3>
       <div class="inner">
-        <p>I led the team&rsquo;s concept and design direction. I sketched first and sketched often, on paper with a marker and on the tablet in Procreate: proportion and stance before any surface detail, then rendering, then the form into digital sculpting. Eight days is long enough to arrive at a concept and short enough that nothing can be laboured.</p>
+        <p>I led the team&rsquo;s concept and design direction. I sketched first and sketched often, on paper with a marker and on the tablet in Procreate: proportion and stance before any surface detail, then rendering, then the form into digital sculpting.</p>
       </div>
 
       <figure data-slot="PHOTO-ASBC-SK" class="wide">
@@ -785,7 +783,7 @@
 
       <div class="note">
         <span class="label">Capabilities demonstrated</span>
-        <p>Automotive sketching and rendering, digital sculpting, surface development, leading a small design team, and presenting a concept to an industry jury against a deadline, judged against the cohort and placed first. The underlying discipline carries into engineering work: resolve the form on paper before committing it to CAD. The camera mount above began as a sketch, and so did the bicycle frame.</p>
+        <p>Automotive sketching and rendering, digital sculpting, surface development, leading a small design team, and presenting a concept to an industry jury against a deadline, judged against the cohort and placed first. I still sketch on paper before CAD; the camera mount and the bicycle frame both started that way.</p>
       </div>
         </div>
       </details>
@@ -799,7 +797,7 @@
         <video controls preload="none" width="480" height="660" poster="assets/img/vid-g-poster.jpg?v=20">
           <source src="assets/video/vid-g-robotics.mp4?v=20" type="video/mp4">
         </video>
-        <figcaption>A bench test from that internship. A sensor module on the breadboard feeds an Arduino Uno, which drives the servo at the top of the frame. Triggering the sensor by hand steps the servo between positions, which is the whole control loop in miniature: read, decide, actuate.</figcaption>
+        <figcaption>A bench test from that internship. A sensor module on the breadboard feeds an Arduino Uno, which drives the servo at the top of the frame. Triggering the sensor by hand steps the servo between positions.</figcaption>
       </figure>
       </div>
     </details>
@@ -820,7 +818,7 @@
       <ul class="contact-list">
         <li><span class="k">Email</span><span class="v"><a href="mailto:antonyhubert03@gmail.com">antonyhubert03@gmail.com</a></span></li>
         <li><span class="k">Location</span><span class="v">73430 Aalen, open to relocation anywhere in Germany</span></li>
-        <li><span class="k">Work permit</span><span class="v">Work permit &sect; 20 AufenthG, full-time work allowed. EU Blue Card with contract, no cost to the employer.</span></li>
+        <li><span class="k">Work permit</span><span class="v">Residence permit &sect;&nbsp;20 AufenthG allowing employment; with a contract I switch to the EU Blue Card or &sect;&nbsp;18b, at no cost to the employer.</span></li>
         <li><span class="k">Languages</span><span class="v">English C1 · German B1 · Tamil native</span></li>
       </ul>
     </div>
